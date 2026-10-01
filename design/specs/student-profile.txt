@@ -1,0 +1,192 @@
+# Figma layer spec: student-profile (frame 20-4 of file 8Y7bmsWKXfT4nL55T0FhKS)
+# Each line: indentation = nesting; Type:layer-name {properties}. 'Auto layout' = flexbox (Flow=direction, Gap, Padding, Justify). Fill (Npx) = flex-grow to N px; Hug = fit content; Fixed = exact size.
+# Colors: first 'color=' is the fill/text color, 'border' entries are strokes. Icon frames are named after lucide icons (e.g. Frame:bell). Letter spacing shown as '-50%'/'50%'/'100%' means -0.5px/0.5px/1px. 'Line height=100%' on single-line text renders as Inter's auto line height (~1.21).
+
+Auto layout:student-profile {Flow=Vertical; Width=Fixed (1,387px); Height=Hug (1,693px); Min height=1024px; color=#F8FAFC}
+  Auto layout:top-nav {Flow=Horizontal; Width=Fill (1,387px); Height=Fixed (86px); Border=Bottom; 1px; Justify=space-between; Padding=Right; 64px; Left=64px; color=#FFFFFF; 1px; Bottom side; color=#E2E8F0}
+    Auto layout:logo {Flow=Horizontal; Width=Hug (150px); Height=Hug (32px); Gap=10px}
+      Auto layout:logo-icon {Flow=Horizontal; Width=Fixed (32px); Height=Fixed (32px); Radius=8px; color=#1B2A4A}
+        Auto layout:logo-briefcase {Flow=Vertical; Width=Fixed (18px); Height=Fixed (18px)}
+      Text:logo-text {Width=108px; Height=24px; Content=SkillBridge; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=-50%; color=#1B2A4A}
+    Auto layout:nav-links {Flow=Horizontal; Width=Hug (525px); Height=Hug (24px); Gap=32px}
+      Auto layout:nav-item-Projects {Flow=Vertical; Width=Hug (59px); Height=Hug (18px); Gap=4px}
+        Text:link {Width=59px; Height=18px; Content=Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-My-Projects {Flow=Vertical; Width=Hug (85px); Height=Hug (18px); Gap=4px}
+        Text:link {Width=85px; Height=18px; Content=My Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Skill-Passport {Flow=Vertical; Width=Hug (98px); Height=Hug (18px); Gap=4px}
+        Text:link {Width=98px; Height=18px; Content=Skill Passport; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Profile {Flow=Vertical; Width=Hug (47px); Height=Hug (24px); Gap=4px}
+        Text:link {Width=47px; Height=18px; Content=Profile; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Rectangle:active-indicator {Width=47px; Height=2px; Radius=1px; color=#1B2A4A}
+      Auto layout:nav-item-For-Companies {Flow=Vertical; Width=Hug (108px); Height=Hug (18px); Gap=4px}
+        Text:link {Width=108px; Height=18px; Content=For Companies; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+    Auto layout:nav-right {Flow=Horizontal; Width=Hug (92px); Height=Hug (40px); Gap=16px}
+      Auto layout:notif-bell {Flow=Horizontal; Width=Fixed (40px); Height=Fixed (40px); Radius=20px; Border=1px; 1px; All sides; color=#E2E8F0}
+        Auto layout:bell {Flow=Vertical; Width=Fixed (18px); Height=Fixed (18px)}
+      Auto layout:user-profile {Flow=Horizontal; Width=Hug (36px); Height=Hug (36px); Gap=8px}
+        Image:avatar {Image; Professional headshot of a college student, smiling portrait, natural background, professional photography, natural lighting, eye-level, close-up, standard portrait lens, 1:1 aspect ratio..png; Width=36px; Height=36px; Radius=18px}
+  Auto layout:profile-header-card {Flow=Horizontal; Width=Fill (1,387px); Height=Hug (192px); Justify=space-between; Padding=Top; 48px; Right=64px; Bottom=48px; Left=64px; color=#1B2A4A}
+    Auto layout:header-left {Flow=Horizontal; Width=Hug (527px); Height=Hug (96px); Gap=24px}
+      Image:avatar-large {Image; Professional headshot profile of Amir Zhanseitov, a male Central Asian university student with glasses, looking directly at the camera. He has a professional and approachable expression. The background is simple and professional, such as a blurred office or a neutral solid wall. Realistic photo, with natural, soft lighting and a professional color palette. Shot from a chest-up, eye-level perspective with a standard portrait lens. Aspect ratio 1:1..png; Width=96px; Height=96px; Radius=48px}
+      Auto layout:header-meta {Flow=Vertical; Width=Hug (407px); Height=Hug (61px); Gap=8px}
+        Text:student-name {Width=230px; Height=34px; Content=Amir Zhanseitov; Font=Inter; Weight=800; Style; Extra Bold; Size=28px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+        Auto layout:meta-sub {Flow=Horizontal; Width=Hug (407px); Height=Hug (19px); Gap=16px}
+          Text:student-title {Width=223px; Height=19px; Content=Information Systems Student; Font=Inter; Weight=500; Style; Medium; Size=16px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Ellipse:separator {Width=4px; Height=4px; color=#94A3B8}
+          Auto layout:location-block {Flow=Horizontal; Width=Hug (148px); Height=Hug (17px); Gap=4px}
+            Auto layout:location {Flow=Vertical; Width=Fixed (14px); Height=Fixed (14px)}
+              Frame:map-pin {Width=14px; Height=14px}
+            Text:location-text {Width=130px; Height=17px; Content=Almaty, Kazakhstan; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+    Auto layout:header-right {Flow=Horizontal; Width=Hug (136px); Height=Hug (41px); Radius=8px; Border=1.5px; Padding=Top; 12px; Right=20px; Bottom=12px; Left=20px; Gap=8px; 1.5px; All sides; color=#94A3B8}
+      Auto layout:edit-icon {Flow=Vertical; Width=Fixed (14px); Height=Fixed (14px)}
+        Frame:edit-2 {Width=14px; Height=14px}
+      Text:btn-label {Width=74px; Height=17px; Content=Edit Profile; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+  Auto layout:main-content-layout {Flow=Horizontal; Width=Fixed (1,408px); Height=Fixed (1,415px); Padding=Top; 48px; Right=64px; Bottom=80px; Left=64px; Gap=32px}
+    Auto layout:left-column {Flow=Vertical; Width=Fill (848px); Height=Hug (1,287px); Gap=24px}
+      Auto layout:about-card {Flow=Vertical; Width=Fill (848px); Height=Hug (174px); Radius=12px; Border=1px; Padding=32px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:section-title {Width=784px; Height=22px; Content=About Me; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Text:about-text {Width=784px; Height=72px; Content=I am a 3rd-year Information Systems student passionate about backend development, API design, and data-driven solutions. I enjoy translating business rules into scalable code and robust databases. Currently seeking hands-on micro-projects to tackle real-world industry challenges and expand my verifiable skills portfolio.; Font=Inter; Weight=400; Style; Regular; Size=15px; Line height=160%; Letter spacing=0%; color=#475569}
+      Auto layout:education-card {Flow=Vertical; Width=Fill (848px); Height=Hug (162px); Radius=12px; Border=1px; Padding=32px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:section-title {Width=784px; Height=22px; Content=Education; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:education-block {Flow=Horizontal; Width=Fill (784px); Height=Hug (60px); Justify=space-between}
+          Auto layout:edu-left {Flow=Horizontal; Width=Hug (344px); Height=Hug (60px); Gap=16px}
+            Image:uni-logo {Image; An academic crest style logo for the Kazakh-British Technical University, symbolizing technology and education. The crest should include the text "KBTU" or "Kazakh-British Technical University". Transparent background..png; Width=48px; Height=48px; Radius=8px}
+            Auto layout:edu-text {Flow=Vertical; Width=Hug (280px); Height=Hug (60px); Gap=4px}
+              Text:uni-name {Width=280px; Height=19px; Content=Kazakh-British Technical University; Font=Inter; Weight=700; Style; Bold; Size=16px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+              Text:uni-degree {Width=216px; Height=17px; Content=Bachelor of Information Systems; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+              Text:uni-years {Width=78px; Height=16px; Content=2023 – 2027; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Auto layout:gpa-badge {Flow=Horizontal; Width=Hug (112px); Height=Hug (29px); Radius=8px; Border=1px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F8FAFC; 1px; All sides; color=#E2E8F0}
+            Text:gpa-text {Width=88px; Height=17px; Content=GPA 3.7 / 4.0; Font=Inter; Weight=700; Style; Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Auto layout:skills-card {Flow=Vertical; Width=Fill (848px); Height=Hug (130px); Radius=12px; Border=1px; Padding=32px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:section-title {Width=784px; Height=22px; Content=Skills; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:skills-tags {Flow=Horizontal; Width=Fill (784px); Height=Hug (28px); Gap=8px}
+          Auto layout:tag-Python {Flow=Horizontal; Width=Hug (69px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+            Text:tag-text {Width=45px; Height=16px; Content=Python; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:tag-FastAPI {Flow=Horizontal; Width=Hug (72px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+            Text:tag-text {Width=48px; Height=16px; Content=FastAPI; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:tag-PostgreSQL {Flow=Horizontal; Width=Hug (98px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+            Text:tag-text {Width=74px; Height=16px; Content=PostgreSQL; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:tag-Git {Flow=Horizontal; Width=Hug (43px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+            Text:tag-text {Width=19px; Height=16px; Content=Git; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:tag-Figma {Flow=Horizontal; Width=Hug (62px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+            Text:tag-text {Width=38px; Height=16px; Content=Figma; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:tag-Docker {Flow=Horizontal; Width=Hug (69px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+            Text:tag-text {Width=45px; Height=16px; Content=Docker; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:tag-REST APIs {Flow=Horizontal; Width=Hug (89px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+            Text:tag-text {Width=65px; Height=16px; Content=REST APIs; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:tag-SQLAlchemy {Flow=Horizontal; Width=Hug (104px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+            Text:tag-text {Width=80px; Height=16px; Content=SQLAlchemy; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+      Auto layout:verified-skills-card {Flow=Vertical; Width=Fill (848px); Height=Hug (289px); Radius=12px; Border=1px; Padding=32px; Gap=20px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Auto layout:title-row {Flow=Horizontal; Width=Fill (784px); Height=Hug (22px); Justify=space-between}
+          Text:section-title {Width=203px; Height=22px; Content=Verified Practical Skills; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+          Text:total-counter {Width=226px; Height=16px; Content=5 skills verified by industry partners; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#15803D}
+        Auto layout:verified-skills-list {Flow=Vertical; Width=Fill (784px); Height=Hug (183px); Gap=12px}
+          Auto layout:verified-skill-Python {Flow=Horizontal; Width=Fill (784px); Height=Hug (53px); Radius=10px; Border=1px; Justify=space-between; Padding=16px; color=#F8FAFC; 1px; All sides; color=#E2E8F0}
+            Auto layout:skill-info {Flow=Horizontal; Width=Hug (146px); Height=Hug (21px); Gap=12px}
+              Auto layout:verified-badge {Flow=Horizontal; Width=Hug (82px); Height=Hug (21px); Radius=6px; Padding=Top; 4px; Right=8px; Bottom=4px; Left=8px; Gap=4px; color=#DCFCE7}
+                Auto layout:check {Flow=Vertical; Width=Fixed (12px); Height=Fixed (12px)}
+                  Frame:check {Width=12px; Height=12px}
+                Text:badge-text {Width=50px; Height=13px; Content=Verified; Font=Inter; Weight=700; Style; Bold; Size=11px; Line height=100%; Letter spacing=0%; Case; Uppercase; color=#15803D}
+              Text:skill-name {Width=52px; Height=18px; Content=Python; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Text:project-count {Width=208px; Height=17px; Content=Verified by 3 company projects; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:verified-skill-FastAPI {Flow=Horizontal; Width=Fill (784px); Height=Hug (53px); Radius=10px; Border=1px; Justify=space-between; Padding=16px; color=#F8FAFC; 1px; All sides; color=#E2E8F0}
+            Auto layout:skill-info {Flow=Horizontal; Width=Hug (150px); Height=Hug (21px); Gap=12px}
+              Auto layout:verified-badge {Flow=Horizontal; Width=Hug (82px); Height=Hug (21px); Radius=6px; Padding=Top; 4px; Right=8px; Bottom=4px; Left=8px; Gap=4px; color=#DCFCE7}
+                Auto layout:check {Flow=Vertical; Width=Fixed (12px); Height=Fixed (12px)}
+                  Frame:check {Width=12px; Height=12px}
+                Text:badge-text {Width=50px; Height=13px; Content=Verified; Font=Inter; Weight=700; Style; Bold; Size=11px; Line height=100%; Letter spacing=0%; Case; Uppercase; color=#15803D}
+              Text:skill-name {Width=56px; Height=18px; Content=FastAPI; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Text:project-count {Width=208px; Height=17px; Content=Verified by 2 company projects; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:verified-skill-PostgreSQL {Flow=Horizontal; Width=Fill (784px); Height=Hug (53px); Radius=10px; Border=1px; Justify=space-between; Padding=16px; color=#F8FAFC; 1px; All sides; color=#E2E8F0}
+            Auto layout:skill-info {Flow=Horizontal; Width=Hug (181px); Height=Hug (21px); Gap=12px}
+              Auto layout:verified-badge {Flow=Horizontal; Width=Hug (82px); Height=Hug (21px); Radius=6px; Padding=Top; 4px; Right=8px; Bottom=4px; Left=8px; Gap=4px; color=#DCFCE7}
+                Auto layout:check {Flow=Vertical; Width=Fixed (12px); Height=Fixed (12px)}
+                  Frame:check {Width=12px; Height=12px}
+                Text:badge-text {Width=50px; Height=13px; Content=Verified; Font=Inter; Weight=700; Style; Bold; Size=11px; Line height=100%; Letter spacing=0%; Case; Uppercase; color=#15803D}
+              Text:skill-name {Width=87px; Height=18px; Content=PostgreSQL; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Text:project-count {Width=208px; Height=17px; Content=Verified by 2 company projects; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:completed-projects-section {Flow=Vertical; Width=Fill (848px); Height=Hug (436px); Gap=16px}
+        Text:section-title {Width=848px; Height=24px; Content=Completed Projects; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:projects-list {Flow=Vertical; Width=Fill (848px); Height=Hug (396px); Gap=16px}
+          Auto layout:project-card {Flow=Vertical; Width=Fill (848px); Height=Hug (190px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+            Auto layout:card-header {Flow=Horizontal; Width=Fill (800px); Height=Hug (24px); Justify=space-between}
+              Auto layout:company-badge {Flow=Horizontal; Width=Hug (164px); Height=Hug (24px); Gap=8px}
+                Image:company-logo {Image; A modern, abstract, and clean logo for "TechFlow Solutions". The design should incorporate technological elements, such as abstract lines, data streams, or interconnected shapes, to represent 'Tech' and 'Flow'. The logo should be professional and include the text "TechFlow Solutions". Solid background..png; Width=24px; Height=24px; Radius=4px}
+                Text:company-name {Width=132px; Height=17px; Content=TechFlow Solutions; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+              Auto layout:status-badge {Flow=Horizontal; Width=Hug (94px); Height=Hug (23px); Radius=99px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; Gap=4px; color=#DCFCE7}
+                Ellipse:dot {Width=6px; Height=6px; color=#22C55E}
+                Text:status-text {Width=64px; Height=15px; Content=Completed; Font=Inter; Weight=600; Style; Semi Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#15803D}
+            Auto layout:card-title-block {Flow=Vertical; Width=Fill (800px); Height=Hug (44px); Gap=6px}
+              Text:project-title {Width=800px; Height=22px; Content=Migrate Legacy SQLite DB to PostgreSQL for Performance Scale; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+              Text:duration-label {Width=800px; Height=16px; Content=Completed in 3 weeks • Verified on SkillBridge; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+            Auto layout:card-footer {Flow=Horizontal; Width=Fill (800px); Height=Hug (42px); Border=Top; 1px; Justify=space-between; Padding=Top; 14px; 1px; Top side; color=#E2E8F0}
+              Auto layout:card-tags {Flow=Horizontal; Width=Hug (248px); Height=Hug (28px); Gap=6px}
+                Auto layout:tag-PostgreSQL {Flow=Horizontal; Width=Hug (98px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+                  Text:tag-text {Width=74px; Height=16px; Content=PostgreSQL; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+                Auto layout:tag-Python {Flow=Horizontal; Width=Hug (69px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+                  Text:tag-text {Width=45px; Height=16px; Content=Python; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+                Auto layout:tag-Docker {Flow=Horizontal; Width=Hug (69px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+                  Text:tag-text {Width=45px; Height=16px; Content=Docker; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+              Auto layout:view-review {Flow=Horizontal; Width=Hug (131px); Height=Hug (16px); Gap=4px}
+                Text:review-text {Width=113px; Height=16px; Content=View Deliverables; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+                Auto layout:arrow-right {Flow=Vertical; Width=Fixed (14px); Height=Fixed (14px)}
+                  Frame:arrow-right {Width=14px; Height=14px}
+          Auto layout:project-card {Flow=Vertical; Width=Fill (848px); Height=Hug (190px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+            Auto layout:card-header {Flow=Horizontal; Width=Fill (800px); Height=Hug (24px); Justify=space-between}
+              Auto layout:company-badge {Flow=Horizontal; Width=Hug (168px); Height=Hug (24px); Gap=8px}
+                Image:company-logo {Image; A modern, abstract, and clean logo for "DataPulse Analytics". The design should incorporate elements that represent data flow, digital insights, or a pulse/heartbeat, integrated with sleek typography for the company name "DataPulse Analytics". The logo should have a tech-inspired feel and be presented on a solid white background..png; Width=24px; Height=24px; Radius=4px}
+                Text:company-name {Width=136px; Height=17px; Content=DataPulse Analytics; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+              Auto layout:status-badge {Flow=Horizontal; Width=Hug (94px); Height=Hug (23px); Radius=99px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; Gap=4px; color=#DCFCE7}
+                Ellipse:dot {Width=6px; Height=6px; color=#22C55E}
+                Text:status-text {Width=64px; Height=15px; Content=Completed; Font=Inter; Weight=600; Style; Semi Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#15803D}
+            Auto layout:card-title-block {Flow=Vertical; Width=Fill (800px); Height=Hug (44px); Gap=6px}
+              Text:project-title {Width=800px; Height=22px; Content=Design and Implement REST API Endpoints with FastAPI; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+              Text:duration-label {Width=800px; Height=16px; Content=Completed in 4 weeks • Verified on SkillBridge; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+            Auto layout:card-footer {Flow=Horizontal; Width=Fill (800px); Height=Hug (42px); Border=Top; 1px; Justify=space-between; Padding=Top; 14px; 1px; Top side; color=#E2E8F0}
+              Auto layout:card-tags {Flow=Horizontal; Width=Hug (242px); Height=Hug (28px); Gap=6px}
+                Auto layout:tag-FastAPI {Flow=Horizontal; Width=Hug (72px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+                  Text:tag-text {Width=48px; Height=16px; Content=FastAPI; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+                Auto layout:tag-Python {Flow=Horizontal; Width=Hug (69px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+                  Text:tag-text {Width=45px; Height=16px; Content=Python; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+                Auto layout:tag-REST APIs {Flow=Horizontal; Width=Hug (89px); Height=Hug (28px); Radius=6px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#F1F5F9}
+                  Text:tag-text {Width=65px; Height=16px; Content=REST APIs; Font=Inter; Weight=500; Style; Medium; Size=13px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+              Auto layout:view-review {Flow=Horizontal; Width=Hug (131px); Height=Hug (16px); Gap=4px}
+                Text:review-text {Width=113px; Height=16px; Content=View Deliverables; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+                Auto layout:arrow-right {Flow=Vertical; Width=Fixed (14px); Height=Fixed (14px)}
+                  Frame:arrow-right {Width=14px; Height=14px}
+    Auto layout:right-column {Flow=Vertical; Width=Fixed (400px); Height=Hug (501px); Gap=24px}
+      Auto layout:stats-card {Flow=Vertical; Width=Fill (400px); Height=Hug (267px); Radius=12px; Border=1px; Padding=28px; Gap=24px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+        Text:stats-title {Width=344px; Height=19px; Content=Profile Statistics; Font=Inter; Weight=700; Style; Bold; Size=16px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:metrics-list {Flow=Vertical; Width=Fill (344px); Height=Hug (99px); Gap=16px}
+          Auto layout:metric-item {Flow=Horizontal; Width=Fill (344px); Height=Hug (25px); Justify=space-between}
+            Text:metric-label {Width=131px; Height=17px; Content=Completed Projects; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:value-badge {Flow=Horizontal; Width=Hug (30px); Height=Hug (25px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#1B2A4A}
+              Text:metric-value {Width=10px; Height=17px; Content=3; Font=Inter; Weight=700; Style; Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+          Auto layout:metric-item {Flow=Horizontal; Width=Fill (344px); Height=Hug (25px); Justify=space-between}
+            Text:metric-label {Width=150px; Height=17px; Content=Verified Practical Skills; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:value-badge {Flow=Horizontal; Width=Hug (30px); Height=Hug (25px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#22C55E}
+              Text:metric-value {Width=10px; Height=17px; Content=5; Font=Inter; Weight=700; Style; Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+          Auto layout:metric-item {Flow=Horizontal; Width=Fill (344px); Height=Hug (17px); Justify=space-between}
+            Text:metric-label {Width=168px; Height=17px; Content=Company Reviews Rating; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:rating-group {Flow=Horizontal; Width=Hug (75px); Height=Hug (17px); Gap=4px}
+              Auto layout:star {Flow=Vertical; Width=Fixed (14px); Height=Fixed (14px)}
+                Frame:star {Width=14px; Height=14px}
+              Text:metric-value {Width=57px; Height=17px; Content=4.8 / 5.0; Font=Inter; Weight=700; Style; Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:passport-button {Flow=Horizontal; Width=Fill (344px); Height=Hug (45px); Radius=8px; Padding=Top; 14px; Right=24px; Bottom=14px; Left=24px; Gap=8px; color=#1B2A4A}
+          Auto layout:passport-icon {Flow=Vertical; Width=Fixed (16px); Height=Fixed (16px)}
+            Frame:award {Width=16px; Height=16px}
+          Text:btn-text {Width=132px; Height=17px; Content=View Skill Passport; Font=Inter; Weight=700; Style; Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+      Auto layout:completion-card {Flow=Vertical; Width=Fill (400px); Height=Hug (210px); Radius=12px; Border=1px; Padding=28px; Gap=20px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+        Auto layout:completion-header {Flow=Horizontal; Width=Fill (344px); Height=Hug (18px); Justify=space-between}
+          Text:completion-title {Width=137px; Height=18px; Content=Profile Completion; Font=Inter; Weight=700; Style; Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+          Text:completion-percentage {Width=31px; Height=17px; Content=85%; Font=Inter; Weight=700; Style; Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:progress-bar-track {Flow=Horizontal; Width=Fill (344px); Height=Fixed (8px); Radius=99px; color=#F8FAFC}
+          Rectangle:progress-bar-fill {Width=290px; Height=8px; Radius=99px; color=#1B2A4A}
+        Auto layout:completion-tips {Flow=Vertical; Width=Fill (344px); Height=Hug (88px); Border=Top; 1px; Padding=Top; 16px; Gap=12px; 1px; Top side; color=#E2E8F0}
+          Text:tips-label {Width=344px; Height=16px; Content=Remaining to reach 100%:; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:tip-item {Flow=Horizontal; Width=Fill (344px); Height=Hug (16px); Gap=8px}
+            Ellipse:bullet {Width=6px; Height=6px; color=#2B3D5E}
+            Text:tip-text {Width=330px; Height=16px; Content=Add custom portfolio project link; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:tip-item {Flow=Horizontal; Width=Fill (344px); Height=Hug (16px); Gap=8px}
+            Ellipse:bullet {Width=6px; Height=6px; color=#2B3D5E}
+            Text:tip-text {Width=330px; Height=16px; Content=Link verified GitHub repository; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}

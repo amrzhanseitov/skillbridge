@@ -1,0 +1,107 @@
+# Figma layer spec: company-dashboard (frame 4-536 of file 8Y7bmsWKXfT4nL55T0FhKS)
+# Each line: indentation = nesting; Type:layer-name {properties}. 'Auto layout' = flexbox (Flow=direction, Gap, Padding, Justify). Fill (Npx) = flex-grow to N px; Hug = fit content; Fixed = exact size.
+# Colors: first 'color=' is the fill/text color, 'border' entries are strokes. Icon frames are named after lucide icons (e.g. Frame:bell). Letter spacing shown as '-50%'/'50%'/'100%' means -0.5px/0.5px/1px. 'Line height=100%' on single-line text renders as Inter's auto line height (~1.21).
+
+Auto layout:company-dashboard {Flow=Vertical; Width=Fixed (1,440px); Height=Hug (1,024px); Min height=1024px; color=#F8FAFC}
+  Auto layout:top-nav {Flow=Horizontal; Width=Fill (1,440px); Height=Fixed (72px); Border=Bottom; 1px; Justify=space-between; Padding=Right; 64px; Left=64px; color=#FFFFFF; 1px; Bottom side; color=#E2E8F0}
+    Auto layout:logo {Flow=Horizontal; Width=Hug (150px); Height=Hug (32px); Gap=10px}
+      Auto layout:logo-icon {Flow=Horizontal; Width=Fixed (32px); Height=Fixed (32px); Radius=8px; color=#1B2A4A}
+        Frame:briefcase {Width=18px; Height=18px}
+      Text:logo-text {Width=108px; Height=24px; Content=SkillBridge; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=-50%; color=#1B2A4A}
+    Auto layout:nav-links {Flow=Horizontal; Width=Hug (525px); Height=Hug (24px); Gap=32px}
+      Auto layout:nav-item-Projects {Flow=Vertical; Width=Hug (59px); Height=Hug (18px); Gap=4px}
+        Text:Projects {Width=59px; Height=18px; Content=Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-My Projects {Flow=Vertical; Width=Hug (85px); Height=Hug (18px); Gap=4px}
+        Text:My Projects {Width=85px; Height=18px; Content=My Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Skill Passport {Flow=Vertical; Width=Hug (98px); Height=Hug (18px); Gap=4px}
+        Text:Skill Passport {Width=98px; Height=18px; Content=Skill Passport; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Profile {Flow=Vertical; Width=Hug (46px); Height=Hug (18px); Gap=4px}
+        Text:Profile {Width=46px; Height=18px; Content=Profile; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-For Companies {Flow=Vertical; Width=Hug (109px); Height=Hug (24px); Gap=4px}
+        Text:For Companies {Width=109px; Height=18px; Content=For Companies; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Rectangle:active-indicator {Width=109px; Height=2px; Radius=1px; color=#1B2A4A}
+    Auto layout:nav-right {Flow=Horizontal; Width=Hug (92px); Height=Hug (40px); Gap=16px}
+      Auto layout:notif-bell {Flow=Horizontal; Width=Fixed (40px); Height=Fixed (40px); Radius=20px; Border=1px; 1px; All sides; color=#E2E8F0}
+        Frame:bell {Width=18px; Height=18px}
+      Auto layout:user-profile {Flow=Horizontal; Width=Hug (36px); Height=Hug (36px); Gap=8px}
+        Image:avatar {Image; Professional headshot of a smiling college student, natural background, natural light, bright, eye-level perspective, standard portrait lens, 1:1 aspect ratio..png; Width=36px; Height=36px; Radius=18px}
+  Auto layout:dashboard-main {Flow=Vertical; Width=Fill (1,440px); Height=Hug (750px); Padding=Top; 48px; Right=64px; Bottom=80px; Left=64px; Gap=32px}
+    Auto layout:header-row {Flow=Horizontal; Width=Fill (1,312px); Height=Hug (57px); Justify=space-between}
+      Auto layout:header-title-stack {Flow=Vertical; Width=Hug (572px); Height=Hug (57px); Gap=6px}
+        Text:title {Width=254px; Height=34px; Content=Company Console; Font=Inter; Weight=800; Style; Extra Bold; Size=28px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Text:subtitle {Width=572px; Height=17px; Content=Manage your student micro-projects, evaluate applications, and verify skill credentials.; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:new-project-btn {Flow=Horizontal; Width=Hug (195px); Height=Hug (41px); Radius=8px; Padding=Top; 12px; Right=20px; Bottom=12px; Left=20px; Gap=8px; color=#1B2A4A}
+        Frame:plus {Width=16px; Height=16px}
+        Text:btn-label {Width=131px; Height=17px; Content=Create New Project; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+    Auto layout:stats-deck {Flow=Horizontal; Width=Fill (1,312px); Height=Hug (111px); Gap=24px}
+      Auto layout:stat-card-0 {Flow=Vertical; Width=Fill (421.33px); Height=Hug (111px); Radius=12px; Border=1px; Padding=24px; Gap=8px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:stat-label {Width=175px; Height=16px; Content=Active Project Listings; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=50%; Case; Uppercase; color=#94A3B8}
+        Text:stat-value {Width=21px; Height=39px; Content=2; Font=Inter; Weight=800; Style; Extra Bold; Size=32px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Auto layout:stat-card-1 {Flow=Vertical; Width=Fill (421.33px); Height=Hug (111px); Radius=12px; Border=1px; Padding=24px; Gap=8px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:stat-label {Width=208px; Height=16px; Content=Total Received Applications; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=50%; Case; Uppercase; color=#94A3B8}
+        Text:stat-value {Width=41px; Height=39px; Content=22; Font=Inter; Weight=800; Style; Extra Bold; Size=32px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Auto layout:stat-card-2 {Flow=Vertical; Width=Fill (421.33px); Height=Hug (111px); Radius=12px; Border=1px; Padding=24px; Gap=8px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:stat-label {Width=269px; Height=16px; Content=Completed Verification Submissions; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=50%; Case; Uppercase; color=#94A3B8}
+        Text:stat-value {Width=38px; Height=39px; Content=14; Font=Inter; Weight=800; Style; Extra Bold; Size=32px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+    Auto layout:sections-split {Flow=Horizontal; Width=Fill (1,312px); Height=Hug (390px); Gap=32px}
+      Auto layout:left-col {Flow=Vertical; Width=Fill (800px); Height=Hug (214px); Gap=32px}
+        Auto layout:active-projects-table {Flow=Vertical; Width=Fill (800px); Height=Hug (214px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+          Text:card-title {Width=205px; Height=22px; Content=Active Project Postings; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+          Auto layout:table {Flow=Vertical; Width=Fill (752px); Height=Hug (128px)}
+            Auto layout:listing-row-0 {Flow=Horizontal; Width=Fill (752px); Height=Hug (64px); Border=Bottom; 1px; Justify=space-between; Padding=Top; 14px; Bottom=14px; 1px; Bottom side; color=#E2E8F0}
+              Auto layout:listing-meta {Flow=Vertical; Width=Fixed (400px); Height=Hug (36px); Gap=4px}
+                Text:UI Redesign for Mobile E-Commerce checkout flow {Width=400px; Height=17px; Content=UI Redesign for Mobile E-Commerce checkout flow; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+                Text:Deadline: Oct 15, 2026 {Width=129px; Height=15px; Content=Deadline: Oct 15, 2026; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+              Auto layout:listing-stat {Flow=Horizontal; Width=Hug (176px); Height=Hug (27px); Gap=24px}
+                Text:18 Applicants {Width=83px; Height=16px; Content=18 Applicants; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+                Auto layout:status-pill {Flow=Horizontal; Width=Hug (69px); Height=Hug (27px); Radius=99px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#E2E8F0}
+                  Text:status-label {Width=45px; Height=15px; Content=Applied; Font=Inter; Weight=600; Style; Semi Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:listing-row-1 {Flow=Horizontal; Width=Fill (752px); Height=Hug (64px); Justify=space-between; Padding=Top; 14px; Bottom=14px; 1px; color=#E2E8F0}
+              Auto layout:listing-meta {Flow=Vertical; Width=Fixed (400px); Height=Hug (36px); Gap=4px}
+                Text:Customer Success Automation Workflow Map {Width=400px; Height=17px; Content=Customer Success Automation Workflow Map; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+                Text:Deadline: Oct 28, 2026 {Width=131px; Height=15px; Content=Deadline: Oct 28, 2026; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+              Auto layout:listing-stat {Flow=Horizontal; Width=Hug (170px); Height=Hug (27px); Gap=24px}
+                Text:4 Applicants {Width=77px; Height=16px; Content=4 Applicants; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+                Auto layout:status-pill {Flow=Horizontal; Width=Hug (69px); Height=Hug (27px); Radius=99px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; color=#E2E8F0}
+                  Text:status-label {Width=45px; Height=15px; Content=Applied; Font=Inter; Weight=600; Style; Semi Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:recent-apps-card {Flow=Vertical; Width=Fixed (480px); Height=Hug (390px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:card-title {Width=162px; Height=22px; Content=Recent Applicants; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:applicants-list {Flow=Vertical; Width=Fill (432px); Height=Hug (304px); Gap=16px}
+          Auto layout:applicant-0 {Flow=Vertical; Width=Fill (432px); Height=Hug (144px); Radius=8px; Border=1px; Padding=16px; Gap=12px; color=#F8FAFC; 1px; All sides; color=#E2E8F0}
+            Auto layout:meta {Flow=Horizontal; Width=Fill (400px); Height=Hug (34px); Justify=space-between}
+              Auto layout:student {Flow=Vertical; Width=Hug (129px); Height=Hug (34px); Gap=2px}
+                Text:Johnathan Higgins {Width=129px; Height=17px; Content=Johnathan Higgins; Font=Inter; Weight=700; Style; Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+                Text:UC Berkeley {Width=70px; Height=15px; Content=UC Berkeley; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+              Auto layout:Frame {Flow=Horizontal; Width=Hug (75px); Height=Hug (21px); Radius=4px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+                Text:Reviewing {Width=55px; Height=13px; Content=Reviewing; Font=Inter; Weight=600; Style; Semi Bold; Size=11px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (400px); Height=Hug (23px); Gap=6px}
+              Auto layout:skill-tag {Flow=Horizontal; Width=Hug (55px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+                Text:tag-text {Width=35px; Height=15px; Content=Figma; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+              Auto layout:skill-tag {Flow=Horizontal; Width=Hug (104px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+                Text:tag-text {Width=84px; Height=15px; Content=User Research; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+              Auto layout:skill-tag {Flow=Horizontal; Width=Hug (68px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+                Text:tag-text {Width=48px; Height=15px; Content=Tailwind; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:actions {Flow=Horizontal; Width=Fill (400px); Height=Hug (31px); Gap=10px}
+              Auto layout:approve-btn {Flow=Horizontal; Width=Fill (194px); Height=Hug (31px); Radius=6px; Padding=Top; 8px; Right=14px; Bottom=8px; Left=14px; color=#1B2A4A}
+                Text:Accept Application {Width=111px; Height=15px; Content=Accept Application; Font=Inter; Weight=600; Style; Semi Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+              Auto layout:reject-btn {Flow=Horizontal; Width=Fill (196px); Height=Hug (31px); Radius=6px; Border=1px; Padding=Top; 8px; Right=14px; Bottom=8px; Left=14px; 1px; All sides; color=#E2E8F0}
+                Text:Decline {Width=44px; Height=15px; Content=Decline; Font=Inter; Weight=600; Style; Semi Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:applicant-1 {Flow=Vertical; Width=Fill (432px); Height=Hug (144px); Radius=8px; Border=1px; Padding=16px; Gap=12px; color=#F8FAFC; 1px; All sides; color=#E2E8F0}
+            Auto layout:meta {Flow=Horizontal; Width=Fill (400px); Height=Hug (34px); Justify=space-between}
+              Auto layout:student {Flow=Vertical; Width=Hug (76px); Height=Hug (34px); Gap=2px}
+                Text:Emily Zhao {Width=76px; Height=17px; Content=Emily Zhao; Font=Inter; Weight=700; Style; Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+                Text:Georgia Tech {Width=76px; Height=15px; Content=Georgia Tech; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+              Auto layout:Frame {Flow=Horizontal; Width=Hug (75px); Height=Hug (21px); Radius=4px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+                Text:Reviewing {Width=55px; Height=13px; Content=Reviewing; Font=Inter; Weight=600; Style; Semi Bold; Size=11px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (400px); Height=Hug (23px); Gap=6px}
+              Auto layout:skill-tag {Flow=Horizontal; Width=Hug (53px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+                Text:tag-text {Width=33px; Height=15px; Content=React; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+              Auto layout:skill-tag {Flow=Horizontal; Width=Hug (83px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+                Text:tag-text {Width=63px; Height=15px; Content=TypeScript; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+              Auto layout:skill-tag {Flow=Horizontal; Width=Hug (64px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+                Text:tag-text {Width=44px; Height=15px; Content=Node.js; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:actions {Flow=Horizontal; Width=Fill (400px); Height=Hug (31px); Gap=10px}
+              Auto layout:approve-btn {Flow=Horizontal; Width=Fill (194px); Height=Hug (31px); Radius=6px; Padding=Top; 8px; Right=14px; Bottom=8px; Left=14px; color=#1B2A4A}
+                Text:Accept Application {Width=111px; Height=15px; Content=Accept Application; Font=Inter; Weight=600; Style; Semi Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+              Auto layout:reject-btn {Flow=Horizontal; Width=Fill (196px); Height=Hug (31px); Radius=6px; Border=1px; Padding=Top; 8px; Right=14px; Bottom=8px; Left=14px; 1px; All sides; color=#E2E8F0}
+                Text:Decline {Width=44px; Height=15px; Content=Decline; Font=Inter; Weight=600; Style; Semi Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#475569}

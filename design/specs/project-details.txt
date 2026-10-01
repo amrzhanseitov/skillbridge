@@ -1,0 +1,93 @@
+# Figma layer spec: project-details (frame 4-256 of file 8Y7bmsWKXfT4nL55T0FhKS)
+# Each line: indentation = nesting; Type:layer-name {properties}. 'Auto layout' = flexbox (Flow=direction, Gap, Padding, Justify). Fill (Npx) = flex-grow to N px; Hug = fit content; Fixed = exact size.
+# Colors: first 'color=' is the fill/text color, 'border' entries are strokes. Icon frames are named after lucide icons (e.g. Frame:bell). Letter spacing shown as '-50%'/'50%'/'100%' means -0.5px/0.5px/1px. 'Line height=100%' on single-line text renders as Inter's auto line height (~1.21).
+
+Auto layout:project-details {Flow=Vertical; Width=Fixed (1,440px); Height=Hug (1,024px); Min height=1024px; color=#F8FAFC}
+  Auto layout:top-nav {Flow=Horizontal; Width=Fill (1,440px); Height=Fixed (72px); Border=Bottom; 1px; Justify=space-between; Padding=Right; 64px; Left=64px; color=#FFFFFF; 1px; Bottom side; color=#E2E8F0}
+    Auto layout:logo {Flow=Horizontal; Width=Hug (150px); Height=Hug (32px); Gap=10px}
+      Auto layout:logo-icon {Flow=Horizontal; Width=Fixed (32px); Height=Fixed (32px); Radius=8px; color=#1B2A4A}
+        Frame:briefcase {Width=18px; Height=18px}
+      Text:logo-text {Width=108px; Height=24px; Content=SkillBridge; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=-50%; color=#1B2A4A}
+    Auto layout:nav-links {Flow=Horizontal; Width=Hug (525px); Height=Hug (24px); Gap=32px}
+      Auto layout:nav-item-Projects {Flow=Vertical; Width=Hug (60px); Height=Hug (24px); Gap=4px}
+        Text:Projects {Width=60px; Height=18px; Content=Projects; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Rectangle:active-indicator {Width=60px; Height=2px; Radius=1px; color=#1B2A4A}
+      Auto layout:nav-item-My Projects {Flow=Vertical; Width=Hug (85px); Height=Hug (18px); Gap=4px}
+        Text:My Projects {Width=85px; Height=18px; Content=My Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Skill Passport {Flow=Vertical; Width=Hug (98px); Height=Hug (18px); Gap=4px}
+        Text:Skill Passport {Width=98px; Height=18px; Content=Skill Passport; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Profile {Flow=Vertical; Width=Hug (46px); Height=Hug (18px); Gap=4px}
+        Text:Profile {Width=46px; Height=18px; Content=Profile; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-For Companies {Flow=Vertical; Width=Hug (108px); Height=Hug (18px); Gap=4px}
+        Text:For Companies {Width=108px; Height=18px; Content=For Companies; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+    Auto layout:nav-right {Flow=Horizontal; Width=Hug (92px); Height=Hug (40px); Gap=16px}
+      Auto layout:notif-bell {Flow=Horizontal; Width=Fixed (40px); Height=Fixed (40px); Radius=20px; Border=1px; 1px; All sides; color=#E2E8F0}
+        Frame:bell {Width=18px; Height=18px}
+      Auto layout:user-profile {Flow=Horizontal; Width=Hug (36px); Height=Hug (36px); Gap=8px}
+        Image:avatar {Image; Professional headshot of a college student, smiling portrait, natural background, soft natural lighting, close-up, portrait lens, 1:1 aspect ratio..png; Width=36px; Height=36px; Radius=18px}
+  Auto layout:details-container {Flow=Horizontal; Width=Fill (1,440px); Height=Hug (739px); Padding=Top; 48px; Right=64px; Bottom=80px; Left=64px; Gap=32px}
+    Auto layout:left-col {Flow=Vertical; Width=Fill (880px); Height=Hug (611px); Gap=24px}
+      Auto layout:main-info-card {Flow=Vertical; Width=Fill (880px); Height=Hug (365px); Radius=12px; Border=1px; Padding=32px; Gap=24px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Auto layout:header-stack {Flow=Vertical; Width=Fill (816px); Height=Hug (68px); Gap=12px}
+          Text:category {Width=152px; Height=16px; Content=Design / UX Research; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=100%; Case; Uppercase; color=#94A3B8}
+          Text:title {Width=816px; Height=40px; Content=UI Redesign for Mobile E-Commerce checkout flow; Font=Inter; Weight=800; Style; Extra Bold; Size=32px; Line height=125%; Letter spacing=0%; color=#1B2A4A}
+        Rectangle:divider {Width=816px; Height=1px; color=#E2E8F0}
+        Auto layout:desc-block {Flow=Vertical; Width=Fill (816px); Height=Hug (106px); Gap=12px}
+          Text:section-title {Width=152px; Height=22px; Content=Project Overview; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+          Text:desc-body {Width=816px; Height=72px; Content=We are looking for a talented design student to completely rethink our mobile checkout experience. Our current drop-off rate at payment input is higher than industry benchmarks. You will audit our flows, draft new design directions, and produce high-fidelity functional prototypes tested with real users.; Font=Inter; Weight=400; Style; Regular; Size=15px; Line height=160%; Letter spacing=0%; color=#475569}
+        Auto layout:skills-block {Flow=Vertical; Width=Fill (816px); Height=Hug (54px); Gap=12px}
+          Text:section-title {Width=116px; Height=19px; Content=Required Skills; Font=Inter; Weight=700; Style; Bold; Size=16px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+          Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (816px); Height=Hug (23px); Gap=8px}
+            Auto layout:skill-tag {Flow=Horizontal; Width=Hug (55px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+              Text:tag-text {Width=35px; Height=15px; Content=Figma; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:skill-tag {Flow=Horizontal; Width=Hug (74px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+              Text:tag-text {Width=54px; Height=15px; Content=Mobile UI; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:skill-tag {Flow=Horizontal; Width=Hug (93px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+              Text:tag-text {Width=73px; Height=15px; Content=User Testing; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:skill-tag {Flow=Horizontal; Width=Hug (152px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+              Text:tag-text {Width=132px; Height=15px; Content=Interactive Prototyping; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+      Auto layout:deliverables-card {Flow=Vertical; Width=Fill (880px); Height=Hug (222px); Radius=12px; Border=1px; Padding=32px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:section-title {Width=197px; Height=22px; Content=Expected Deliverables; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:deliverables-list {Flow=Vertical; Width=Fill (816px); Height=Hug (120px); Gap=12px}
+          Auto layout:item-0 {Flow=Horizontal; Width=Fill (816px); Height=Hug (21px); Gap=12px}
+            Auto layout:bullet {Flow=Horizontal; Width=Fixed (20px); Height=Fixed (20px); Radius=10px; color=#EEF2F6}
+              Text:1 {Width=6px; Height=13px; Content=1; Font=Inter; Weight=700; Style; Bold; Size=11px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Text:item-text {Width=784px; Height=21px; Content=Competitor benchmark and audit of current checkout bottlenecks; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=150%; Letter spacing=0%; color=#475569}
+          Auto layout:item-1 {Flow=Horizontal; Width=Fill (816px); Height=Hug (21px); Gap=12px}
+            Auto layout:bullet {Flow=Horizontal; Width=Fixed (20px); Height=Fixed (20px); Radius=10px; color=#EEF2F6}
+              Text:2 {Width=7px; Height=13px; Content=2; Font=Inter; Weight=700; Style; Bold; Size=11px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Text:item-text {Width=784px; Height=21px; Content=Low-fidelity wireframes of 3 alternative checkout layouts; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=150%; Letter spacing=0%; color=#475569}
+          Auto layout:item-2 {Flow=Horizontal; Width=Fill (816px); Height=Hug (21px); Gap=12px}
+            Auto layout:bullet {Flow=Horizontal; Width=Fixed (20px); Height=Fixed (20px); Radius=10px; color=#EEF2F6}
+              Text:3 {Width=8px; Height=13px; Content=3; Font=Inter; Weight=700; Style; Bold; Size=11px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Text:item-text {Width=784px; Height=21px; Content=Interactive Figma high-fidelity prototype including error state handlings; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=150%; Letter spacing=0%; color=#475569}
+          Auto layout:item-3 {Flow=Horizontal; Width=Fill (816px); Height=Hug (21px); Gap=12px}
+            Auto layout:bullet {Flow=Horizontal; Width=Fixed (20px); Height=Fixed (20px); Radius=10px; color=#EEF2F6}
+              Text:4 {Width=8px; Height=13px; Content=4; Font=Inter; Weight=700; Style; Bold; Size=11px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Text:item-text {Width=784px; Height=21px; Content=Summary report of usability testing on at least 5 target users; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=150%; Letter spacing=0%; color=#475569}
+    Auto layout:right-col {Flow=Vertical; Width=Fixed (400px); Height=Hug (484px); Gap=24px}
+      Auto layout:stats-card {Flow=Vertical; Width=Fill (400px); Height=Hug (235px); Radius=12px; Border=1px; Padding=28px; Gap=20px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Auto layout:stat-item {Flow=Horizontal; Width=Fill (344px); Height=Hug (17px); Justify=space-between}
+          Text:Duration {Width=57px; Height=17px; Content=Duration; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+          Text:4 Weeks {Width=59px; Height=17px; Content=4 Weeks; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:stat-item {Flow=Horizontal; Width=Fill (344px); Height=Hug (17px); Justify=space-between}
+          Text:Stipend {Width=51px; Height=17px; Content=Stipend; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+          Text:$1,200 Stipend {Width=103px; Height=17px; Content=$1,200 Stipend; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#22C55E}
+        Auto layout:stat-item {Flow=Horizontal; Width=Fill (344px); Height=Hug (17px); Justify=space-between}
+          Text:Deadline {Width=58px; Height=17px; Content=Deadline; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+          Text:Oct 15, 2026 {Width=87px; Height=17px; Content=Oct 15, 2026; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#EF4444}
+        Rectangle:divider {Width=344px; Height=1px; color=#E2E8F0}
+        Auto layout:apply-btn {Flow=Horizontal; Width=Fill (344px); Height=Hug (47px); Radius=8px; Padding=Top; 14px; Bottom=14px; color=#1B2A4A}
+          Text:apply-label {Width=84px; Height=19px; Content=Apply Now; Font=Inter; Weight=600; Style; Semi Bold; Size=16px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+      Auto layout:company-card {Flow=Vertical; Width=Fill (400px); Height=Hug (225px); Radius=12px; Border=1px; Padding=28px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Auto layout:company-header {Flow=Horizontal; Width=Hug (179px); Height=Hug (48px); Gap=12px}
+          Auto layout:company-logo {Flow=Horizontal; Width=Fixed (48px); Height=Fixed (48px); Radius=8px; color=#1B2A4A}
+            Frame:messages-square {Width=24px; Height=24px}
+          Auto layout:company-meta {Flow=Vertical; Width=Hug (119px); Height=Hug (34px); Gap=2px}
+            Auto layout:company-badge {Flow=Horizontal; Width=Hug (115px); Height=Hug (17px); Gap=6px}
+              Text:company-name {Width=40px; Height=17px; Content=Stripe; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+              Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+                Frame:check-circle {Width=10px; Height=10px}
+                Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+            Text:comp-industry {Width=119px; Height=15px; Content=Financial Technology; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+        Text:company-desc {Width=344px; Height=105px; Content=Stripe is a financial infrastructure platform for the internet. Millions of companies—from the world's largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities.; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=160%; Letter spacing=0%; color=#475569}

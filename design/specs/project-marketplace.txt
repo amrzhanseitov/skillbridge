@@ -1,0 +1,250 @@
+# Figma layer spec: project-marketplace (frame 4-9 of file 8Y7bmsWKXfT4nL55T0FhKS)
+# Each line: indentation = nesting; Type:layer-name {properties}. 'Auto layout' = flexbox (Flow=direction, Gap, Padding, Justify). Fill (Npx) = flex-grow to N px; Hug = fit content; Fixed = exact size.
+# Colors: first 'color=' is the fill/text color, 'border' entries are strokes. Icon frames are named after lucide icons (e.g. Frame:bell). Letter spacing shown as '-50%'/'50%'/'100%' means -0.5px/0.5px/1px. 'Line height=100%' on single-line text renders as Inter's auto line height (~1.21).
+
+Auto layout:project-marketplace {Flow=Vertical; Width=Fixed (1,440px); Height=Hug (1,254px); Min height=1024px; color=#F8FAFC}
+  Auto layout:top-nav {Flow=Horizontal; Width=Fill (1,440px); Height=Fixed (72px); Border=Bottom; 1px; Justify=space-between; Padding=Right; 64px; Left=64px; color=#FFFFFF; 1px; Bottom side; color=#E2E8F0}
+    Auto layout:logo {Flow=Horizontal; Width=Hug (150px); Height=Hug (32px); Gap=10px}
+      Auto layout:logo-icon {Flow=Horizontal; Width=Fixed (32px); Height=Fixed (32px); Radius=8px; color=#1B2A4A}
+        Frame:briefcase {Width=18px; Height=18px}
+      Text:logo-text {Width=108px; Height=24px; Content=SkillBridge; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=-50%; color=#1B2A4A}
+    Auto layout:nav-links {Flow=Horizontal; Width=Hug (525px); Height=Hug (24px); Gap=32px}
+      Auto layout:nav-item-Projects {Flow=Vertical; Width=Hug (60px); Height=Hug (24px); Gap=4px}
+        Text:Projects {Width=60px; Height=18px; Content=Projects; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Rectangle:active-indicator {Width=60px; Height=2px; Radius=1px; color=#1B2A4A}
+      Auto layout:nav-item-My Projects {Flow=Vertical; Width=Hug (85px); Height=Hug (18px); Gap=4px; On click=Navigate to; my-projects; Animate; Instant}
+        Text:My Projects {Width=85px; Height=18px; Content=My Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Skill Passport {Flow=Vertical; Width=Hug (98px); Height=Hug (18px); Gap=4px; On click=Navigate to; skill-passport; Animate; Instant}
+        Text:Skill Passport {Width=98px; Height=18px; Content=Skill Passport; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Profile {Flow=Vertical; Width=Hug (46px); Height=Hug (18px); Gap=4px; On click=Navigate to; student-profile; Animate; Instant}
+        Text:Profile {Width=46px; Height=18px; Content=Profile; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-For Companies {Flow=Vertical; Width=Hug (108px); Height=Hug (18px); Gap=4px; On click=Navigate to; create-project; Animate; Instant}
+        Text:For Companies {Width=108px; Height=18px; Content=For Companies; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+    Auto layout:nav-right {Flow=Horizontal; Width=Hug (92px); Height=Hug (40px); Gap=16px}
+      Auto layout:notif-bell {Flow=Horizontal; Width=Fixed (40px); Height=Fixed (40px); Radius=20px; Border=1px; 1px; All sides; color=#E2E8F0}
+        Frame:bell {Width=18px; Height=18px}
+      Auto layout:user-profile {Flow=Horizontal; Width=Hug (36px); Height=Hug (36px); Gap=8px}
+        Image:avatar {Image; Width=36px; Height=36px; Radius=18px}
+  Auto layout:hero-section {Flow=Vertical; Width=Fill (1,440px); Height=Hug (312px); Padding=64px; Gap=20px; color=#1B2A4A}
+    Text:hero-title {Width=900px; Height=110px; Content=Build experience through real company projects; Font=Inter; Weight=800; Style; Extra Bold; Size=48px; Line height=114.99999999999999%; Letter spacing=0%; Horizontal alignment=Center; color=#FFFFFF}
+    Text:hero-subtitle {Width=700px; Height=54px; Content=Apply to micro-projects posted by top companies. Complete tasks, submit deliverables, get certified practical feedback, and build your Skill Passport.; Font=Inter; Weight=400; Style; Regular; Size=18px; Line height=150%; Letter spacing=0%; Horizontal alignment=Center; color=#94A3B8}
+  Auto layout:filter-container {Flow=Vertical; Width=Fill (1,440px); Height=Hug (190px); Padding=Top; 32px; Right=64px; Bottom=32px; Left=64px; Gap=16px}
+    Auto layout:search-bar {Flow=Horizontal; Width=Fill (1,312px); Height=Hug (73px); Radius=12px; Border=1px; Padding=16px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+      Frame:search {Width=20px; Height=20px}
+      Text:search-placeholder {Width=1,132px; Height=19px; Content=Search for projects, companies, or specific technologies...; Font=Inter; Weight=400; Style; Regular; Size=16px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+      Auto layout:search-button {Flow=Horizontal; Width=Hug (96px); Height=Hug (41px); Radius=8px; Padding=Top; 12px; Right=24px; Bottom=12px; Left=24px; color=#1B2A4A}
+        Text:btn-label {Width=48px; Height=17px; Content=Search; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+    Auto layout:filters-row {Flow=Horizontal; Width=Fill (1,312px); Height=Hug (37px); Gap=12px}
+      Auto layout:filter-Skills {Flow=Horizontal; Width=Hug (89px); Height=Hug (37px); Radius=8px; Border=1px; Padding=Top; 10px; Right=16px; Bottom=10px; Left=16px; Gap=8px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:filter-text {Width=35px; Height=17px; Content=Skills; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+        Frame:chevron-down {Width=14px; Height=14px}
+      Auto layout:filter-Duration {Flow=Horizontal; Width=Hug (112px); Height=Hug (37px); Radius=8px; Border=1px; Padding=Top; 10px; Right=16px; Bottom=10px; Left=16px; Gap=8px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:filter-text {Width=58px; Height=17px; Content=Duration; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+        Frame:chevron-down {Width=14px; Height=14px}
+      Auto layout:filter-Paid/Unpaid {Flow=Horizontal; Width=Hug (136px); Height=Hug (37px); Radius=8px; Border=1px; Padding=Top; 10px; Right=16px; Bottom=10px; Left=16px; Gap=8px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:filter-text {Width=82px; Height=17px; Content=Paid/Unpaid; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+        Frame:chevron-down {Width=14px; Height=14px}
+      Auto layout:filter-Remote/On-site {Flow=Horizontal; Width=Hug (161px); Height=Hug (37px); Radius=8px; Border=1px; Padding=Top; 10px; Right=16px; Bottom=10px; Left=16px; Gap=8px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:filter-text {Width=107px; Height=17px; Content=Remote/On-site; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+        Frame:chevron-down {Width=14px; Height=14px}
+  Auto layout:project-grid {Flow=Vertical; Width=Fill (1,440px); Height=Hug (680px); Padding=Right; 64px; Bottom=80px; Left=64px; Gap=24px}
+    Auto layout:grid-row-0 {Flow=Horizontal; Width=Fill (1,312px); Height=Hug (288px); Gap=24px}
+      Auto layout:project-card-0 {Flow=Vertical; Width=Fill (421.33px); Height=Fill (288px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+        Auto layout:card-top {Flow=Vertical; Width=Fill (373.33px); Height=Hug (69px); Gap=8px}
+          Auto layout:company-badge {Flow=Horizontal; Width=Hug (115px); Height=Hug (17px); Gap=6px}
+            Text:company-name {Width=40px; Height=17px; Content=Stripe; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+              Frame:check-circle {Width=10px; Height=10px}
+              Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+          Text:project-title {Width=373.33px; Height=44px; Content=UI Redesign for Mobile E-Commerce checkout flow; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (23px); Gap=8px}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (55px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=35px; Height=15px; Content=Figma; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (74px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=54px; Height=15px; Content=Mobile UI; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (93px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=73px; Height=15px; Content=User Testing; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+        Rectangle:card-divider {Width=373.33px; Height=1px; color=#E2E8F0}
+        Auto layout:card-meta {Flow=Vertical; Width=Fill (373.33px); Height=Hug (42px); Gap=10px}
+          Auto layout:meta-row-1 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-duration {Flow=Horizontal; Width=Hug (73px); Height=Hug (16px); Gap=6px}
+              Frame:calendar {Width=14px; Height=14px}
+              Text:meta-text {Width=53px; Height=16px; Content=4 Weeks; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:meta-item-format {Flow=Horizontal; Width=Hug (68px); Height=Hug (16px); Gap=6px}
+              Frame:map-pin {Width=14px; Height=14px}
+              Text:meta-text {Width=48px; Height=16px; Content=Remote; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:meta-row-2 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-payment {Flow=Horizontal; Width=Hug (116px); Height=Hug (16px); Gap=6px}
+              Frame:dollar-sign {Width=14px; Height=14px}
+              Text:meta-text {Width=96px; Height=16px; Content=$1,200 Stipend; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#22C55E}
+            Auto layout:meta-item-deadline {Flow=Horizontal; Width=Hug (160px); Height=Hug (16px); Gap=6px}
+              Frame:alarm-clock {Width=14px; Height=14px}
+              Text:meta-text {Width=140px; Height=16px; Content=Deadline: Oct 15, 2026; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+        Auto layout:card-cta {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (41px); Radius=8px; Border=1.5px; Padding=Top; 12px; Bottom=12px; 1.5px; All sides; color=#1B2A4A; On click=Navigate to; project-details; Animate; Instant}
+          Text:cta-label {Width=86px; Height=17px; Content=View Project; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Auto layout:project-card-1 {Flow=Vertical; Width=Fill (421.33px); Height=Fill (288px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+        Auto layout:card-top {Flow=Vertical; Width=Fill (373.33px); Height=Hug (47px); Gap=8px}
+          Auto layout:company-badge {Flow=Horizontal; Width=Hug (106px); Height=Hug (17px); Gap=6px}
+            Text:company-name {Width=31px; Height=17px; Content=Brex; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+              Frame:check-circle {Width=10px; Height=10px}
+              Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+          Text:project-title {Width=373.33px; Height=22px; Content=Financial Dashboard Data Visualization; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (23px); Gap=8px}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (53px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=33px; Height=15px; Content=React; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (49px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=29px; Height=15px; Content=D3.js; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (68px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=48px; Height=15px; Content=Data Viz; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+        Rectangle:card-divider {Width=373.33px; Height=1px; color=#E2E8F0}
+        Auto layout:card-meta {Flow=Vertical; Width=Fill (373.33px); Height=Hug (42px); Gap=10px}
+          Auto layout:meta-row-1 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-duration {Flow=Horizontal; Width=Hug (73px); Height=Hug (16px); Gap=6px}
+              Frame:calendar {Width=14px; Height=14px}
+              Text:meta-text {Width=53px; Height=16px; Content=6 Weeks; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:meta-item-format {Flow=Horizontal; Width=Hug (68px); Height=Hug (16px); Gap=6px}
+              Frame:map-pin {Width=14px; Height=14px}
+              Text:meta-text {Width=48px; Height=16px; Content=Remote; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:meta-row-2 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-payment {Flow=Horizontal; Width=Hug (118px); Height=Hug (16px); Gap=6px}
+              Frame:dollar-sign {Width=14px; Height=14px}
+              Text:meta-text {Width=98px; Height=16px; Content=$2,000 Stipend; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#22C55E}
+            Auto layout:meta-item-deadline {Flow=Horizontal; Width=Hug (162px); Height=Hug (16px); Gap=6px}
+              Frame:alarm-clock {Width=14px; Height=14px}
+              Text:meta-text {Width=142px; Height=16px; Content=Deadline: Oct 22, 2026; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+        Auto layout:card-cta {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (41px); Radius=8px; Border=1.5px; Padding=Top; 12px; Bottom=12px; 1.5px; All sides; color=#1B2A4A}
+          Text:cta-label {Width=86px; Height=17px; Content=View Project; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Auto layout:project-card-2 {Flow=Vertical; Width=Fill (421.33px); Height=Fill (288px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+        Auto layout:card-top {Flow=Vertical; Width=Fill (373.33px); Height=Hug (69px); Gap=8px}
+          Auto layout:company-badge {Flow=Horizontal; Width=Hug (134px); Height=Hug (17px); Gap=6px}
+            Text:company-name {Width=59px; Height=17px; Content=Webflow; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+              Frame:check-circle {Width=10px; Height=10px}
+              Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+          Text:project-title {Width=373.33px; Height=44px; Content=Growth & SEO Marketing Campaign Strategy; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (23px); Gap=8px}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (45px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=25px; Height=15px; Content=SEO; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (119px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=99px; Height=15px; Content=Content Strategy; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (73px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=53px; Height=15px; Content=Analytics; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+        Rectangle:card-divider {Width=373.33px; Height=1px; color=#E2E8F0}
+        Auto layout:card-meta {Flow=Vertical; Width=Fill (373.33px); Height=Hug (42px); Gap=10px}
+          Auto layout:meta-row-1 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-duration {Flow=Horizontal; Width=Hug (73px); Height=Hug (16px); Gap=6px}
+              Frame:calendar {Width=14px; Height=14px}
+              Text:meta-text {Width=53px; Height=16px; Content=3 Weeks; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:meta-item-format {Flow=Horizontal; Width=Hug (90px); Height=Hug (16px); Gap=6px}
+              Frame:map-pin {Width=14px; Height=14px}
+              Text:meta-text {Width=70px; Height=16px; Content=Hybrid (SF); Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:meta-row-2 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-payment {Flow=Horizontal; Width=Hug (116px); Height=Hug (16px); Gap=6px}
+              Frame:dollar-sign {Width=14px; Height=14px}
+              Text:meta-text {Width=96px; Height=16px; Content=$1,000 Stipend; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#22C55E}
+            Auto layout:meta-item-deadline {Flow=Horizontal; Width=Hug (160px); Height=Hug (16px); Gap=6px}
+              Frame:alarm-clock {Width=14px; Height=14px}
+              Text:meta-text {Width=140px; Height=16px; Content=Deadline: Oct 18, 2026; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+        Auto layout:card-cta {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (41px); Radius=8px; Border=1.5px; Padding=Top; 12px; Bottom=12px; 1.5px; All sides; color=#1B2A4A}
+          Text:cta-label {Width=86px; Height=17px; Content=View Project; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+    Auto layout:grid-row-1 {Flow=Horizontal; Width=Fill (1,312px); Height=Hug (288px); Gap=24px}
+      Auto layout:project-card-0 {Flow=Vertical; Width=Fill (421.33px); Height=Fill (288px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+        Auto layout:card-top {Flow=Vertical; Width=Fill (373.33px); Height=Hug (69px); Gap=8px}
+          Auto layout:company-badge {Flow=Horizontal; Width=Hug (117px); Height=Hug (17px); Gap=6px}
+            Text:company-name {Width=42px; Height=17px; Content=Vercel; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+              Frame:check-circle {Width=10px; Height=10px}
+              Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+          Text:project-title {Width=373.33px; Height=44px; Content=Automated Regression Test Suite Scripting; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (23px); Gap=8px}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (83px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=63px; Height=15px; Content=TypeScript; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (81px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=61px; Height=15px; Content=Playwright; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (54px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=34px; Height=15px; Content=CI/CD; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+        Rectangle:card-divider {Width=373.33px; Height=1px; color=#E2E8F0}
+        Auto layout:card-meta {Flow=Vertical; Width=Fill (373.33px); Height=Hug (42px); Gap=10px}
+          Auto layout:meta-row-1 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-duration {Flow=Horizontal; Width=Hug (73px); Height=Hug (16px); Gap=6px}
+              Frame:calendar {Width=14px; Height=14px}
+              Text:meta-text {Width=53px; Height=16px; Content=5 Weeks; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:meta-item-format {Flow=Horizontal; Width=Hug (68px); Height=Hug (16px); Gap=6px}
+              Frame:map-pin {Width=14px; Height=14px}
+              Text:meta-text {Width=48px; Height=16px; Content=Remote; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:meta-row-2 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-payment {Flow=Horizontal; Width=Hug (116px); Height=Hug (16px); Gap=6px}
+              Frame:dollar-sign {Width=14px; Height=14px}
+              Text:meta-text {Width=96px; Height=16px; Content=$1,800 Stipend; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#22C55E}
+            Auto layout:meta-item-deadline {Flow=Horizontal; Width=Hug (162px); Height=Hug (16px); Gap=6px}
+              Frame:alarm-clock {Width=14px; Height=14px}
+              Text:meta-text {Width=142px; Height=16px; Content=Deadline: Oct 25, 2026; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+        Auto layout:card-cta {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (41px); Radius=8px; Border=1.5px; Padding=Top; 12px; Bottom=12px; 1.5px; All sides; color=#1B2A4A}
+          Text:cta-label {Width=86px; Height=17px; Content=View Project; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Auto layout:project-card-1 {Flow=Vertical; Width=Fill (421.33px); Height=Fill (288px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+        Auto layout:card-top {Flow=Vertical; Width=Fill (373.33px); Height=Hug (69px); Gap=8px}
+          Auto layout:company-badge {Flow=Horizontal; Width=Hug (117px); Height=Hug (17px); Gap=6px}
+            Text:company-name {Width=42px; Height=17px; Content=Linear; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+              Frame:check-circle {Width=10px; Height=10px}
+              Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+          Text:project-title {Width=373.33px; Height=44px; Content=Customer Support Sentiment Analysis Engine; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (23px); Gap=8px}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (61px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=41px; Height=15px; Content=Python; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (44px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=24px; Height=15px; Content=NLP; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (122px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=102px; Height=15px; Content=Machine Learning; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+        Rectangle:card-divider {Width=373.33px; Height=1px; color=#E2E8F0}
+        Auto layout:card-meta {Flow=Vertical; Width=Fill (373.33px); Height=Hug (42px); Gap=10px}
+          Auto layout:meta-row-1 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-duration {Flow=Horizontal; Width=Hug (73px); Height=Hug (16px); Gap=6px}
+              Frame:calendar {Width=14px; Height=14px}
+              Text:meta-text {Width=53px; Height=16px; Content=8 Weeks; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:meta-item-format {Flow=Horizontal; Width=Hug (68px); Height=Hug (16px); Gap=6px}
+              Frame:map-pin {Width=14px; Height=14px}
+              Text:meta-text {Width=48px; Height=16px; Content=Remote; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:meta-row-2 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-payment {Flow=Horizontal; Width=Hug (119px); Height=Hug (16px); Gap=6px}
+              Frame:dollar-sign {Width=14px; Height=14px}
+              Text:meta-text {Width=99px; Height=16px; Content=$3,000 Stipend; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#22C55E}
+            Auto layout:meta-item-deadline {Flow=Horizontal; Width=Hug (162px); Height=Hug (16px); Gap=6px}
+              Frame:alarm-clock {Width=14px; Height=14px}
+              Text:meta-text {Width=142px; Height=16px; Content=Deadline: Nov 01, 2026; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+        Auto layout:card-cta {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (41px); Radius=8px; Border=1.5px; Padding=Top; 12px; Bottom=12px; 1.5px; All sides; color=#1B2A4A}
+          Text:cta-label {Width=86px; Height=17px; Content=View Project; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Auto layout:project-card-2 {Flow=Vertical; Width=Fill (421.33px); Height=Fill (288px); Radius=12px; Border=1px; Padding=24px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0; Shadows and blurs; Drop shadow=X; 0; Y; 4; Blur; 12; Spread; 0; color=#000000; 1.96%}
+        Auto layout:card-top {Flow=Vertical; Width=Fill (373.33px); Height=Hug (47px); Gap=8px}
+          Auto layout:company-badge {Flow=Horizontal; Width=Hug (142px); Height=Hug (17px); Gap=6px}
+            Text:company-name {Width=67px; Height=17px; Content=Supabase; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+              Frame:check-circle {Width=10px; Height=10px}
+              Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+          Text:project-title {Width=373.33px; Height=22px; Content=Developer Documentation & API Auditing; Font=Inter; Weight=700; Style; Bold; Size=18px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:skills-wrap {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (23px); Gap=8px}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (119px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=99px; Height=15px; Content=Technical Writing; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (89px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=69px; Height=15px; Content=PostgreSQL; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+          Auto layout:skill-tag {Flow=Horizontal; Width=Hug (81px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+            Text:tag-text {Width=61px; Height=15px; Content=Markdown; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+        Rectangle:card-divider {Width=373.33px; Height=1px; color=#E2E8F0}
+        Auto layout:card-meta {Flow=Vertical; Width=Fill (373.33px); Height=Hug (42px); Gap=10px}
+          Auto layout:meta-row-1 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-duration {Flow=Horizontal; Width=Hug (73px); Height=Hug (16px); Gap=6px}
+              Frame:calendar {Width=14px; Height=14px}
+              Text:meta-text {Width=53px; Height=16px; Content=4 Weeks; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+            Auto layout:meta-item-format {Flow=Horizontal; Width=Hug (68px); Height=Hug (16px); Gap=6px}
+              Frame:map-pin {Width=14px; Height=14px}
+              Text:meta-text {Width=48px; Height=16px; Content=Remote; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:meta-row-2 {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (16px); Justify=space-between}
+            Auto layout:meta-item-payment {Flow=Horizontal; Width=Hug (116px); Height=Hug (16px); Gap=6px}
+              Frame:dollar-sign {Width=14px; Height=14px}
+              Text:meta-text {Width=96px; Height=16px; Content=$1,500 Stipend; Font=Inter; Weight=600; Style; Semi Bold; Size=13px; Line height=100%; Letter spacing=0%; color=#22C55E}
+            Auto layout:meta-item-deadline {Flow=Horizontal; Width=Hug (162px); Height=Hug (16px); Gap=6px}
+              Frame:alarm-clock {Width=14px; Height=14px}
+              Text:meta-text {Width=142px; Height=16px; Content=Deadline: Oct 20, 2026; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+        Auto layout:card-cta {Flow=Horizontal; Width=Fill (373.33px); Height=Hug (41px); Radius=8px; Border=1.5px; Padding=Top; 12px; Bottom=12px; 1.5px; All sides; color=#1B2A4A}
+          Text:cta-label {Width=86px; Height=17px; Content=View Project; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}

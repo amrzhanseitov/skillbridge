@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local configuration and data (never commit)
+.env
+backend/uploads/
+.backups/
+
+# Logs and test artifacts
+*.log
+.logs/
+test-results*/
+playwright-report*/
+
+# Editor, OS and local tooling
+.DS_Store
+.claude/
+
+# Generated presentation files (shared separately)
+docs/presentations/

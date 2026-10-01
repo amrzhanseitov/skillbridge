@@ -1,0 +1,92 @@
+# Figma layer spec: skill-passport (frame 4-447 of file 8Y7bmsWKXfT4nL55T0FhKS)
+# Each line: indentation = nesting; Type:layer-name {properties}. 'Auto layout' = flexbox (Flow=direction, Gap, Padding, Justify). Fill (Npx) = flex-grow to N px; Hug = fit content; Fixed = exact size.
+# Colors: first 'color=' is the fill/text color, 'border' entries are strokes. Icon frames are named after lucide icons (e.g. Frame:bell). Letter spacing shown as '-50%'/'50%'/'100%' means -0.5px/0.5px/1px. 'Line height=100%' on single-line text renders as Inter's auto line height (~1.21).
+
+Auto layout:skill-passport {Flow=Vertical; Width=Fixed (1,440px); Height=Hug (1,024px); Min height=1024px; color=#F8FAFC}
+  Auto layout:top-nav {Flow=Horizontal; Width=Fill (1,440px); Height=Fixed (72px); Border=Bottom; 1px; Justify=space-between; Padding=Right; 64px; Left=64px; color=#FFFFFF; 1px; Bottom side; color=#E2E8F0}
+    Auto layout:logo {Flow=Horizontal; Width=Hug (150px); Height=Hug (32px); Gap=10px}
+      Auto layout:logo-icon {Flow=Horizontal; Width=Fixed (32px); Height=Fixed (32px); Radius=8px; color=#1B2A4A}
+        Frame:briefcase {Width=18px; Height=18px}
+      Text:logo-text {Width=108px; Height=24px; Content=SkillBridge; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=-50%; color=#1B2A4A}
+    Auto layout:nav-links {Flow=Horizontal; Width=Hug (525px); Height=Hug (24px); Gap=32px}
+      Auto layout:nav-item-Projects {Flow=Vertical; Width=Hug (59px); Height=Hug (18px); Gap=4px}
+        Text:Projects {Width=59px; Height=18px; Content=Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-My Projects {Flow=Vertical; Width=Hug (85px); Height=Hug (18px); Gap=4px}
+        Text:My Projects {Width=85px; Height=18px; Content=My Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Skill Passport {Flow=Vertical; Width=Hug (99px); Height=Hug (24px); Gap=4px}
+        Text:Skill Passport {Width=99px; Height=18px; Content=Skill Passport; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Rectangle:active-indicator {Width=99px; Height=2px; Radius=1px; color=#1B2A4A}
+      Auto layout:nav-item-Profile {Flow=Vertical; Width=Hug (46px); Height=Hug (18px); Gap=4px}
+        Text:Profile {Width=46px; Height=18px; Content=Profile; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-For Companies {Flow=Vertical; Width=Hug (108px); Height=Hug (18px); Gap=4px}
+        Text:For Companies {Width=108px; Height=18px; Content=For Companies; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+    Auto layout:nav-right {Flow=Horizontal; Width=Hug (92px); Height=Hug (40px); Gap=16px}
+      Auto layout:notif-bell {Flow=Horizontal; Width=Fixed (40px); Height=Fixed (40px); Radius=20px; Border=1px; 1px; All sides; color=#E2E8F0}
+        Frame:bell {Width=18px; Height=18px}
+      Auto layout:user-profile {Flow=Horizontal; Width=Hug (36px); Height=Hug (36px); Gap=8px}
+        Image:avatar {Image; Professional headshot of Alex Mercer, a male college student, smiling portrait, with a natural background. Natural light, eye-level perspective, standard portrait lens, 1:1 aspect ratio..png; Width=36px; Height=36px; Radius=18px}
+  Auto layout:profile-header-card {Flow=Horizontal; Width=Fill (1,440px); Height=Hug (207px); Padding=Top; 48px; Right=64px; Bottom=48px; Left=64px; Gap=32px; color=#1B2A4A}
+    Image:avatar-large {Image; Professional headshot of Alex Mercer, an ambitious computer science college student with short brown hair, posing for a portrait. Clean, professional background, possibly a university campus or modern office setting. Soft, natural, and inviting lighting. Chest up, looking directly at the camera, realistic, standard portrait lens, 1:1 aspect ratio..png; Width=96px; Height=96px; Radius=48px}
+    Auto layout:header-meta {Flow=Vertical; Width=Fill (1,184px); Height=Hug (111px); Gap=8px}
+      Auto layout:name-row {Flow=Horizontal; Width=Hug (404px); Height=Hug (34px); Gap=12px}
+        Text:name {Width=168px; Height=34px; Content=Alex Mercer; Font=Inter; Weight=800; Style; Extra Bold; Size=28px; Line height=100%; Letter spacing=0%; color=#FFFFFF}
+        Auto layout:passport-verified-tag {Flow=Horizontal; Width=Hug (224px); Height=Hug (27px); Radius=99px; Padding=Top; 6px; Right=12px; Bottom=6px; Left=12px; Gap=4px; color=#DCFCE7}
+          Frame:shield-check {Width=14px; Height=14px}
+          Text:badge-label {Width=182px; Height=15px; Content=VERIFIED STUDENT PASSPORT; Font=Inter; Weight=700; Style; Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#15803D}
+      Text:university {Width=408px; Height=19px; Content=Stanford University • B.S. Computer Science & Design; Font=Inter; Weight=400; Style; Regular; Size=16px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+      Text:bio {Width=800px; Height=42px; Content=Full-stack designer and engineer with a passion for web developer tools and intuitive user experiences. Hand-on experience completing micro-projects for Brex, Webflow, and Supabase.; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=150%; Letter spacing=0%; color=#94A3B8}
+  Auto layout:passport-content {Flow=Horizontal; Width=Fill (1,440px); Height=Hug (542px); Padding=Top; 48px; Right=64px; Bottom=80px; Left=64px; Gap=32px}
+    Auto layout:left-col {Flow=Vertical; Width=Fixed (520px); Height=Hug (328px); Gap=24px}
+      Auto layout:verified-skills-card {Flow=Vertical; Width=Fill (520px); Height=Hug (328px); Radius=12px; Border=1px; Padding=32px; Gap=24px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Text:section-title {Width=229px; Height=24px; Content=Verified Practical Skills; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:skill-bar-0 {Flow=Vertical; Width=Fill (456px); Height=Hug (56px); Gap=8px}
+          Auto layout:skill-header {Flow=Horizontal; Width=Fill (456px); Height=Hug (17px); Justify=space-between}
+            Text:skill-name {Width=129px; Height=17px; Content=React & TypeScript; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+            Text:skill-level {Width=64px; Height=15px; Content=90% Match; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Text:skill-desc {Width=207px; Height=15px; Content=Verified through 3 company projects; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Auto layout:bar-track {Flow=Horizontal; Width=Fill (456px); Height=Fixed (8px); Radius=4px; color=#E2E8F0}
+            Rectangle:bar-fill {Width=410px; Height=8px; color=#3B82F6}
+        Auto layout:skill-bar-1 {Flow=Vertical; Width=Fill (456px); Height=Hug (56px); Gap=8px}
+          Auto layout:skill-header {Flow=Horizontal; Width=Fill (456px); Height=Hug (17px); Justify=space-between}
+            Text:skill-name {Width=161px; Height=17px; Content=UI Design & Prototyping; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+            Text:skill-level {Width=63px; Height=15px; Content=75% Match; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Text:skill-desc {Width=207px; Height=15px; Content=Verified through 2 company projects; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Auto layout:bar-track {Flow=Horizontal; Width=Fill (456px); Height=Fixed (8px); Radius=4px; color=#E2E8F0}
+            Rectangle:bar-fill {Width=342px; Height=8px; color=#22C55E}
+        Auto layout:skill-bar-2 {Flow=Vertical; Width=Fill (456px); Height=Hug (56px); Gap=8px}
+          Auto layout:skill-header {Flow=Horizontal; Width=Fill (456px); Height=Hug (17px); Justify=space-between}
+            Text:skill-name {Width=140px; Height=17px; Content=REST API Integration; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+            Text:skill-level {Width=64px; Height=15px; Content=50% Match; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Text:skill-desc {Width=199px; Height=15px; Content=Verified through 1 company project; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Auto layout:bar-track {Flow=Horizontal; Width=Fill (456px); Height=Fixed (8px); Radius=4px; color=#E2E8F0}
+            Rectangle:bar-fill {Width=228px; Height=8px; color=#F59E0B}
+    Auto layout:right-col {Flow=Vertical; Width=Fill (760px); Height=Hug (414px); Gap=24px}
+      Text:section-title {Width=281px; Height=24px; Content=Completed Project Evidence; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Auto layout:feedback-card-0 {Flow=Vertical; Width=Fill (760px); Height=Hug (171px); Radius=12px; Border=1px; Padding=28px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Auto layout:header {Flow=Horizontal; Width=Fill (704px); Height=Hug (40px); Justify=space-between}
+          Auto layout:header-left {Flow=Vertical; Width=Hug (306px); Height=Hug (40px); Gap=4px}
+            Text:p-title {Width=306px; Height=19px; Content=Financial Dashboard Data Visualization; Font=Inter; Weight=700; Style; Bold; Size=16px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Auto layout:company-badge {Flow=Horizontal; Width=Hug (106px); Height=Hug (17px); Gap=6px}
+              Text:company-name {Width=31px; Height=17px; Content=Brex; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+              Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+                Frame:check-circle {Width=10px; Height=10px}
+                Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+          Auto layout:rating-badge {Flow=Horizontal; Width=Hug (87px); Height=Hug (27px); Radius=6px; Padding=Top; 6px; Right=10px; Bottom=6px; Left=10px; Gap=4px; color=#FEF3C7}
+            Frame:star {Width=14px; Height=14px}
+            Text:rating-text {Width=49px; Height=15px; Content=5.0 / 5.0; Font=Inter; Weight=700; Style; Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#B45309}
+        Rectangle:divider {Width=704px; Height=1px; color=#E2E8F0}
+        Text:quote-body {Width=704px; Height=42px; Content="Alex produced phenomenal charts for our internal financial tool. His attention to design details while writing highly robust, performant D3 graphs was exceptional. Highly recommended student."; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=150%; Letter spacing=0%; color=#475569}
+      Auto layout:feedback-card-1 {Flow=Vertical; Width=Fill (760px); Height=Hug (171px); Radius=12px; Border=1px; Padding=28px; Gap=16px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+        Auto layout:header {Flow=Horizontal; Width=Fill (704px); Height=Hug (40px); Justify=space-between}
+          Auto layout:header-left {Flow=Vertical; Width=Hug (282px); Height=Hug (40px); Gap=4px}
+            Text:p-title {Width=282px; Height=19px; Content=Developer Documentation API Audit; Font=Inter; Weight=700; Style; Bold; Size=16px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+            Auto layout:company-badge {Flow=Horizontal; Width=Hug (142px); Height=Hug (17px); Gap=6px}
+              Text:company-name {Width=67px; Height=17px; Content=Supabase; Font=Inter; Weight=500; Style; Medium; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+              Auto layout:verified-tag {Flow=Horizontal; Width=Hug (69px); Height=Hug (16px); Radius=4px; Padding=Top; 2px; Right=6px; Bottom=2px; Left=6px; Gap=2px; color=#DCFCE7}
+                Frame:check-circle {Width=10px; Height=10px}
+                Text:verify-label {Width=45px; Height=12px; Content=VERIFIED; Font=Inter; Weight=600; Style; Semi Bold; Size=10px; Line height=100%; Letter spacing=0%; color=#15803D}
+          Auto layout:rating-badge {Flow=Horizontal; Width=Hug (87px); Height=Hug (27px); Radius=6px; Padding=Top; 6px; Right=10px; Bottom=6px; Left=10px; Gap=4px; color=#FEF3C7}
+            Frame:star {Width=14px; Height=14px}
+            Text:rating-text {Width=49px; Height=15px; Content=4.8 / 5.0; Font=Inter; Weight=700; Style; Bold; Size=12px; Line height=100%; Letter spacing=0%; color=#B45309}
+        Rectangle:divider {Width=704px; Height=1px; color=#E2E8F0}
+        Text:quote-body {Width=704px; Height=42px; Content="Remarkable accuracy and clean documentation formatting. Alex systematically audited our REST API and corrected all endpoint descriptions correctly in Markdown."; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=150%; Letter spacing=0%; color=#475569}

@@ -1,0 +1,29 @@
+{
+  "name": "skillbridge",
+  "version": "0.0.1",
+  "private": true,
+  "description": "SkillBridge MVP: students gain experience through real company micro-projects",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "bash scripts/with-node.sh concurrently -n api,web -c blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "db:setup": "bash scripts/with-node.sh npm run db:setup -w backend",
+    "db:reset": "bash scripts/with-node.sh npm run db:reset -w backend",
+    "test": "bash scripts/with-node.sh sh -c 'npm run test -w backend && npm run test -w frontend'",
+    "e2e": "bash scripts/with-node.sh playwright test",
+    "build": "bash scripts/with-node.sh sh -c 'npm run build -w backend && npm run build -w frontend'",
+    "serve": "bash scripts/with-node.sh sh -c 'npm run build && cd backend && WEB_DIST_DIR=../frontend/dist CLIENT_ORIGIN=http://localhost:4000 node dist/index.js'",
+    "demo:chat": "bash scripts/with-node.sh npm run demo:chat -w backend",
+    "demo:showcase": "bash scripts/with-node.sh npm run demo:showcase -w backend --",
+    "demo:artem": "bash scripts/with-node.sh npm run demo:showcase -w backend"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "concurrently": "^10.0.5"
+  }
+}

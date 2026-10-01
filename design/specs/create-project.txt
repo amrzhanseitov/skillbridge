@@ -1,0 +1,111 @@
+# Figma layer spec: create-project (frame 4-640 of file 8Y7bmsWKXfT4nL55T0FhKS)
+# Each line: indentation = nesting; Type:layer-name {properties}. 'Auto layout' = flexbox (Flow=direction, Gap, Padding, Justify). Fill (Npx) = flex-grow to N px; Hug = fit content; Fixed = exact size.
+# Colors: first 'color=' is the fill/text color, 'border' entries are strokes. Icon frames are named after lucide icons (e.g. Frame:bell). Letter spacing shown as '-50%'/'50%'/'100%' means -0.5px/0.5px/1px. 'Line height=100%' on single-line text renders as Inter's auto line height (~1.21).
+
+Auto layout:create-project {Flow=Vertical; Width=Fixed (1,440px); Height=Hug (1,265px); Min height=1024px; color=#F8FAFC}
+  Auto layout:top-nav {Flow=Horizontal; Width=Fill (1,440px); Height=Fixed (72px); Border=Bottom; 1px; Justify=space-between; Padding=Right; 64px; Left=64px; color=#FFFFFF; 1px; Bottom side; color=#E2E8F0}
+    Auto layout:logo {Flow=Horizontal; Width=Hug (150px); Height=Hug (32px); Gap=10px}
+      Auto layout:logo-icon {Flow=Horizontal; Width=Fixed (32px); Height=Fixed (32px); Radius=8px; color=#1B2A4A}
+        Frame:briefcase {Width=18px; Height=18px}
+      Text:logo-text {Width=108px; Height=24px; Content=SkillBridge; Font=Inter; Weight=800; Style; Extra Bold; Size=20px; Line height=100%; Letter spacing=-50%; color=#1B2A4A}
+    Auto layout:nav-links {Flow=Horizontal; Width=Hug (525px); Height=Hug (24px); Gap=32px}
+      Auto layout:nav-item-Projects {Flow=Vertical; Width=Hug (59px); Height=Hug (18px); Gap=4px}
+        Text:Projects {Width=59px; Height=18px; Content=Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-My Projects {Flow=Vertical; Width=Hug (85px); Height=Hug (18px); Gap=4px}
+        Text:My Projects {Width=85px; Height=18px; Content=My Projects; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Skill Passport {Flow=Vertical; Width=Hug (98px); Height=Hug (18px); Gap=4px}
+        Text:Skill Passport {Width=98px; Height=18px; Content=Skill Passport; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-Profile {Flow=Vertical; Width=Hug (46px); Height=Hug (18px); Gap=4px}
+        Text:Profile {Width=46px; Height=18px; Content=Profile; Font=Inter; Weight=500; Style; Medium; Size=15px; Line height=100%; Letter spacing=0%; color=#475569}
+      Auto layout:nav-item-For Companies {Flow=Vertical; Width=Hug (109px); Height=Hug (24px); Gap=4px}
+        Text:For Companies {Width=109px; Height=18px; Content=For Companies; Font=Inter; Weight=600; Style; Semi Bold; Size=15px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Rectangle:active-indicator {Width=109px; Height=2px; Radius=1px; color=#1B2A4A}
+    Auto layout:nav-right {Flow=Horizontal; Width=Hug (92px); Height=Hug (40px); Gap=16px}
+      Auto layout:notif-bell {Flow=Horizontal; Width=Fixed (40px); Height=Fixed (40px); Radius=20px; Border=1px; 1px; All sides; color=#E2E8F0}
+        Frame:bell {Width=18px; Height=18px}
+      Auto layout:user-profile {Flow=Horizontal; Width=Hug (36px); Height=Hug (36px); Gap=8px}
+        Image:avatar {Image; Professional headshot of a college student, smiling portrait, natural background, professional photography, natural lighting, eye-level, close-up, standard portrait lens, 1:1 aspect ratio..png; Width=36px; Height=36px; Radius=18px}
+  Auto layout:form-container {Flow=Vertical; Width=Fill (1,440px); Height=Hug (1,193px); Padding=Top; 48px; Right=64px; Bottom=80px; Left=64px; Gap=24px}
+    Auto layout:title-block {Flow=Vertical; Width=Fixed (720px); Height=Hug (59px); Gap=8px}
+      Text:title {Width=324px; Height=34px; Content=Publish a Micro-Project; Font=Inter; Weight=800; Style; Extra Bold; Size=28px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+      Text:subtitle {Width=482px; Height=17px; Content=Define task instructions, deliverables, and verify student skill credentials.; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+    Auto layout:form-sheet {Flow=Vertical; Width=Fixed (720px); Height=Hug (982px); Radius=12px; Border=1px; Padding=40px; Gap=28px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+      Auto layout:field-title {Flow=Vertical; Width=Fill (640px); Height=Hug (70px); Gap=8px}
+        Text:Project Title {Width=82px; Height=17px; Content=Project Title; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:input {Flow=Horizontal; Width=Fill (640px); Height=Hug (45px); Radius=8px; Border=1px; Padding=14px; 1px; All sides; color=#E2E8F0}
+          Text:e.g. Design a Figma Design System for Developer Component Library {Width=458px; Height=17px; Content=e.g. Design a Figma Design System for Developer Component Library; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+      Auto layout:field-desc {Flow=Vertical; Width=Fill (640px); Height=Hug (145px); Gap=8px}
+        Text:Detailed Task Description {Width=174px; Height=17px; Content=Detailed Task Description; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:input {Flow=Horizontal; Width=Fill (640px); Height=Fixed (120px); Radius=8px; Border=1px; Padding=14px; 1px; All sides; color=#E2E8F0}
+          Text:Provide a detailed breakdown of the task instructions, reference materials, and target objectives... {Width=612px; Height=92px; Content=Provide a detailed breakdown of the task instructions, reference materials, and target objectives...; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+      Auto layout:field-skills {Flow=Vertical; Width=Fill (640px); Height=Hug (105px); Gap=8px}
+        Text:Required Skills (Tags) {Width=147px; Height=17px; Content=Required Skills (Tags); Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:input-wrapper {Flow=Vertical; Width=Fill (640px); Height=Hug (80px); Gap=12px}
+          Auto layout:input {Flow=Horizontal; Width=Fill (640px); Height=Hug (45px); Radius=8px; Border=1px; Padding=14px; 1px; All sides; color=#E2E8F0}
+            Text:Type skill name and press enter... {Width=221px; Height=17px; Content=Type skill name and press enter...; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#94A3B8}
+          Auto layout:selected-tags {Flow=Horizontal; Width=Fill (640px); Height=Hug (23px); Gap=8px}
+            Auto layout:skill-tag {Flow=Horizontal; Width=Hug (55px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+              Text:tag-text {Width=35px; Height=15px; Content=Figma; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:skill-tag {Flow=Horizontal; Width=Hug (162px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+              Text:tag-text {Width=142px; Height=15px; Content=Component Architecture; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+            Auto layout:skill-tag {Flow=Horizontal; Width=Hug (105px); Height=Hug (23px); Radius=6px; Padding=Top; 4px; Right=10px; Bottom=4px; Left=10px; color=#EEF2F6}
+              Text:tag-text {Width=85px; Height=15px; Content=Design Tokens; Font=Inter; Weight=500; Style; Medium; Size=12px; Line height=100%; Letter spacing=0%; color=#2B3D5E}
+      Auto layout:row-split-1 {Flow=Horizontal; Width=Fill (640px); Height=Hug (70px); Gap=24px}
+        Auto layout:field-duration {Flow=Vertical; Width=Fill (308px); Height=Hug (70px); Gap=8px}
+          Text:Estimated Duration {Width=130px; Height=17px; Content=Estimated Duration; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+          Auto layout:dropdown {Flow=Horizontal; Width=Fill (308px); Height=Hug (45px); Radius=8px; Border=1px; Justify=space-between; Padding=14px; 1px; All sides; color=#E2E8F0}
+            Text:4 Weeks {Width=57px; Height=17px; Content=4 Weeks; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+            Frame:chevron-down {Width=14px; Height=14px}
+        Auto layout:field-deadline {Flow=Vertical; Width=Fill (308px); Height=Hug (70px); Gap=8px}
+          Text:Submission Deadline {Width=142px; Height=17px; Content=Submission Deadline; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+          Auto layout:datepicker {Flow=Horizontal; Width=Fill (308px); Height=Hug (45px); Radius=8px; Border=1px; Justify=space-between; Padding=14px; 1px; All sides; color=#E2E8F0}
+            Text:Nov 15, 2026 {Width=88px; Height=17px; Content=Nov 15, 2026; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+            Frame:calendar {Width=16px; Height=16px}
+      Auto layout:field-format {Flow=Vertical; Width=Fill (640px); Height=Hug (47px); Gap=12px}
+        Text:Work Format {Width=87px; Height=17px; Content=Work Format; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:radio-options {Flow=Horizontal; Width=Fill (640px); Height=Hug (18px); Gap=24px}
+          Auto layout:opt-0 {Flow=Horizontal; Width=Hug (111px); Height=Hug (18px); Gap=8px}
+            Ellipse:radio-button {Width=18px; Height=18px; Border=5px; color=#FFFFFF; 5px; All sides; color=#1B2A4A}
+            Text:opt-label {Width=85px; Height=17px; Content=Remote Only; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+          Auto layout:opt-1 {Flow=Horizontal; Width=Hug (128px); Height=Hug (18px); Gap=8px}
+            Ellipse:radio-button {Width=18px; Height=18px; Border=1px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+            Text:opt-label {Width=102px; Height=17px; Content=On-site / Office; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+          Auto layout:opt-2 {Flow=Horizontal; Width=Hug (71px); Height=Hug (18px); Gap=8px}
+            Ellipse:radio-button {Width=18px; Height=18px; Border=1px; color=#FFFFFF; 1px; All sides; color=#E2E8F0}
+            Text:opt-label {Width=45px; Height=17px; Content=Hybrid; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+      Auto layout:field-payment {Flow=Vertical; Width=Fill (640px); Height=Hug (70px); Gap=12px}
+        Text:Compensation & Payment Type {Width=212px; Height=17px; Content=Compensation & Payment Type; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:payment-row {Flow=Horizontal; Width=Fill (640px); Height=Hug (41px); Gap=24px}
+          Auto layout:toggle-switch {Flow=Horizontal; Width=Hug (133px); Height=Hug (24px); Gap=8px}
+            Auto layout:toggle-track {Flow=Horizontal; Width=Fixed (44px); Height=Fixed (24px); Radius=12px; Padding=2px; color=#22C55E}
+              Ellipse:toggle-thumb {Width=20px; Height=20px; color=#FFFFFF}
+            Text:toggle-label {Width=81px; Height=17px; Content=Paid Project; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+          Auto layout:amount-input {Flow=Horizontal; Width=Fixed (200px); Height=Hug (41px); Radius=8px; Border=1px; Padding=12px; Gap=8px; 1px; All sides; color=#E2E8F0}
+            Text:$ {Width=10px; Height=17px; Content=$; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+            Text:1,200 {Width=36px; Height=17px; Content=1,200; Font=Inter; Weight=400; Style; Regular; Size=14px; Line height=100%; Letter spacing=0%; color=#0F172A}
+            Text:USD {Width=114px; Height=15px; Content=USD; Font=Inter; Weight=400; Style; Regular; Size=12px; Line height=100%; Letter spacing=0%; Horizontal alignment=Right; color=#94A3B8}
+      Auto layout:field-deliverables {Flow=Vertical; Width=Fill (640px); Height=Hug (125px); Gap=12px}
+        Text:Expected Deliverables Checklist {Width=219px; Height=17px; Content=Expected Deliverables Checklist; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#1B2A4A}
+        Auto layout:checklist-stack {Flow=Vertical; Width=Fill (640px); Height=Hug (96px); Gap=8px}
+          Auto layout:item-0 {Flow=Horizontal; Width=Fill (640px); Height=Hug (18px); Gap=10px}
+            Auto layout:checkbox {Flow=Horizontal; Width=Fixed (18px); Height=Fixed (18px); Radius=4px; Border=1px; color=#DCFCE7; 1px; All sides; color=#22C55E}
+              Frame:check-circle {Width=10px; Height=10px}
+            Text:label {Width=283px; Height=16px; Content=Competitor benchmarking research document; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:item-1 {Flow=Horizontal; Width=Fill (640px); Height=Hug (18px); Gap=10px}
+            Auto layout:checkbox {Flow=Horizontal; Width=Fixed (18px); Height=Fixed (18px); Radius=4px; Border=1px; color=#DCFCE7; 1px; All sides; color=#22C55E}
+              Frame:check-circle {Width=10px; Height=10px}
+            Text:label {Width=294px; Height=16px; Content=High-fidelity desktop UI layout screens in Figma; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:item-2 {Flow=Horizontal; Width=Fill (640px); Height=Hug (18px); Gap=10px}
+            Auto layout:checkbox {Flow=Horizontal; Width=Fixed (18px); Height=Fixed (18px); Radius=4px; Border=1px; color=#DCFCE7; 1px; All sides; color=#22C55E}
+              Frame:check-circle {Width=10px; Height=10px}
+            Text:label {Width=231px; Height=16px; Content=Draft interactive navigation prototype; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+          Auto layout:item-3 {Flow=Horizontal; Width=Fill (640px); Height=Hug (18px); Gap=10px}
+            Auto layout:checkbox {Flow=Horizontal; Width=Fixed (18px); Height=Fixed (18px); Radius=4px; Border=1px; color=#DCFCE7; 1px; All sides; color=#22C55E}
+              Frame:check-circle {Width=10px; Height=10px}
+            Text:label {Width=170px; Height=16px; Content=Usability test review results; Font=Inter; Weight=400; Style; Regular; Size=13px; Line height=100%; Letter spacing=0%; color=#475569}
+      Rectangle:divider {Width=640px; Height=1px; color=#E2E8F0}
+      Auto layout:actions-row {Flow=Horizontal; Width=Fill (640px); Height=Hug (45px); Gap=16px}
+        Auto layout:cancel-btn {Flow=Horizontal; Width=Hug (133px); Height=Hug (45px); Radius=8px; Border=1px; Padding=Top; 14px; Right=24px; Bottom=14px; Left=24px; 1px; All sides; color=#E2E8F0}
+          Text:Cancel Draft {Width=85px; Height=17px; Content=Cancel Draft; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#475569}
+        Auto layout:publish-btn {Flow=Horizontal; Width=Hug (199px); Height=Hug (45px); Radius=8px; Padding=Top; 14px; Right=24px; Bottom=14px; Left=24px; color=#1B2A4A}
+          Text:Publish Project Listing {Width=151px; Height=17px; Content=Publish Project Listing; Font=Inter; Weight=600; Style; Semi Bold; Size=14px; Line height=100%; Letter spacing=0%; color=#FFFFFF}

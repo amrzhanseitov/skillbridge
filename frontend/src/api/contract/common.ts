@@ -1,0 +1,57 @@
+/** Response envelope and auth DTOs (unchanged in v0.0.2). */
+
+// ---------- envelope ----------
+export type ErrorCode =
+  | 'VALIDATION_ERROR'
+  | 'UNAUTHORIZED'
+  | 'FORBIDDEN'
+  | 'NOT_FOUND'
+  | 'CONFLICT'
+  | 'RATE_LIMITED'
+  | 'BAD_ORIGIN'
+  | 'INTERNAL_ERROR';
+
+export interface FieldIssue {
+  readonly field: string;
+  readonly message: string;
+}
+
+export interface PageMeta {
+  readonly total: number;
+  readonly page: number;
+  readonly limit: number;
+}
+
+export type ApiEnvelope<T> =
+  | { readonly success: true; readonly data: T; readonly error: null; readonly meta?: PageMeta }
+  | {
+      readonly success: false;
+      readonly data: null;
+      readonly error: { readonly code: ErrorCode; readonly message: string; readonly details?: FieldIssue[] };
+    };
+
+// ---------- auth ----------
+export type UserRole = 'student' | 'company';
+
+export interface AuthUser {
+  readonly id: string;
+  readonly email: string;
+  readonly fullName: string;
+  readonly role: UserRole;
+  readonly avatarUrl: string | null;
+  readonly company: { readonly id: string; readonly name: string } | null;
+}
+
+export interface RegisterInput {
+  readonly fullName: string;
+  readonly email: string;
+  readonly password: string;
+  readonly role: UserRole;
+  /** Required when role === 'company'. */
+  readonly companyName?: string;
+}
+
+export interface LoginInput {
+  readonly email: string;
+  readonly password: string;
+}
