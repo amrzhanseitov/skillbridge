@@ -9,6 +9,20 @@ export type UploadFolder = 'avatars' | 'logos';
 
 const SAFE_NAME = /^[0-9a-f-]{36}\.(png|jpg|webp)$/;
 
+/** Every folder an upload can live in. */
+export const UPLOAD_FOLDERS: readonly UploadFolder[] = ['avatars', 'logos'];
+
+/**
+ * The `<uuid>.<ext>` file name of an image this folder saved, or null for anything else: other folders, seeded
+ * /images/… files, null, and any name that is not exactly `<uuid>.<ext>` (so a URL can never point outside the folder).
+ */
+export function uploadedFileName(publicUrl: string | null, folder: UploadFolder): string | null {
+  const publicPrefix = `/uploads/${folder}/`;
+  if (!publicUrl?.startsWith(publicPrefix)) return null;
+  const fileName = publicUrl.slice(publicPrefix.length);
+  return SAFE_NAME.test(fileName) ? fileName : null;
+}
+
 /** One folder of uploaded images. */
 export interface ImageStorage {
   /** Writes the image under a random name and returns its public URL (/uploads/<folder>/<uuid>.<ext>). */
@@ -38,9 +52,8 @@ export function createImageStorage(uploadsDir: string, folder: UploadFolder): Im
       return `${publicPrefix}${fileName}`;
     },
     async remove(publicUrl) {
-      if (!publicUrl?.startsWith(publicPrefix)) return;
-      const fileName = publicUrl.slice(publicPrefix.length);
-      if (!SAFE_NAME.test(fileName)) return;
+      const fileName = uploadedFileName(publicUrl, folder);
+      if (!fileName) return;
       await unlink(path.join(directory, fileName)).catch((err: unknown) => {
         logger.warn({ err, folder, fileName }, 'could not delete an old uploaded image');
       });

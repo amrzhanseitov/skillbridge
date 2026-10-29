@@ -8,7 +8,7 @@ import { createSessionRepository } from './modules/auth/session-repository.js';
 const HOUR_MS = 60 * 60 * 1000;
 
 const config = loadConfig();
-const db = createPool(config.databaseUrl);
+const db = createPool(config.databaseUrl, { max: config.databasePoolMax });
 
 await runMigrations(db, (msg) => logger.info(msg));
 

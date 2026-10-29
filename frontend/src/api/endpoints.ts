@@ -4,6 +4,7 @@ import type {
   ApplicationEvent,
   ApplyInput,
   AuthUser,
+  ChangePasswordInput,
   Certificate,
   CompanyApplicant,
   CompanyDashboard,
@@ -42,6 +43,7 @@ import type {
   ShortlistInput,
   ShortlistMark,
   ShortlistQuery,
+  SignedOutSessions,
   SkillPassport,
   StudentInvitation,
   StudentProfilePayload,
@@ -65,6 +67,9 @@ export const authApi = {
   login: (input: LoginInput) => http.post<{ user: AuthUser }>('/api/auth/login', input).then((d) => d.user),
   register: (input: RegisterInput) => http.post<{ user: AuthUser }>('/api/auth/register', input).then((d) => d.user),
   logout: () => http.post<{ ok: true }>('/api/auth/logout'),
+  /** Keeps this session; every other device is signed out. */
+  changePassword: (input: ChangePasswordInput) => http.post<SignedOutSessions>('/api/auth/password', input),
+  logoutOthers: () => http.post<SignedOutSessions>('/api/auth/logout-others'),
 };
 
 export interface ProjectPage {

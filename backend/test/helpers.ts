@@ -17,9 +17,10 @@ export interface TestContext {
  * One server per test file, bound explicitly to 127.0.0.1. Letting supertest `listen(0)` itself binds
  * the IPv6 wildcard, which on macOS can share a port with another local process bound to 127.0.0.1;
  * requests to 127.0.0.1:port then reach that process (seen as random 401/404s and "socket hang up").
+ * `env` overrides single variables for this file's app, e.g. `{ UPLOADS_STORAGE: 'database' }`.
  */
-export function createTestContext(): TestContext {
-  const config = loadConfig();
+export function createTestContext(env: NodeJS.ProcessEnv = {}): TestContext {
+  const config = loadConfig({ ...process.env, ...env });
   const db = createPool(config.databaseUrl);
   const server = createServer(createApp({ config, db }));
   server.listen(0, '127.0.0.1');

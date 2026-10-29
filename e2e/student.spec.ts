@@ -7,6 +7,10 @@ test.describe('student journey', () => {
     await expect(page).toHaveURL(/\/projects$/);
     await expect(page.getByRole('heading', { name: 'Build experience through real company projects' })).toBeVisible();
 
+    // Other specs publish newer projects that can push the seeded one off page 1, so narrow the list first.
+    await page.getByPlaceholder('Search for projects, companies, or specific technologies...').fill('UI Redesign');
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+
     // The card is the closest ancestor of the title that contains a "View Project" link.
     const card = page
       .getByText('UI Redesign for Mobile E-Commerce checkout flow', { exact: true })

@@ -14,7 +14,7 @@ TypeScript shapes live in `frontend/src/api/types.ts` (it re-exports the domain 
   - success: `{ "success": true, "data": <T>, "error": null }` (+ `meta: { total, page, limit }` for paginated lists)
   - failure: `{ "success": false, "data": null, "error": { "code", "message", "details"? } }`; `details` is `FieldIssue[]` for validation errors.
 - Auth: httpOnly cookie `sb_session` (SameSite=Lax). State-changing requests must carry an allowed `Origin`.
-- Status codes: 200 OK, 201 created, 400 `VALIDATION_ERROR`, 401 `UNAUTHORIZED` (not signed in), 403 `FORBIDDEN` (wrong role / not the owner), 404 `NOT_FOUND`, 409 `CONFLICT` (duplicate, invalid state transition, or a state quota), 429 `RATE_LIMITED`.
+- Status codes: 200 OK, 201 created, 400 `VALIDATION_ERROR`, 401 `UNAUTHORIZED` (not signed in), 403 `FORBIDDEN` (wrong role / not the owner), 404 `NOT_FOUND`, 409 `CONFLICT` (duplicate, invalid state transition, or a state quota), 429 `RATE_LIMITED`, 503 `SERVICE_UNAVAILABLE` (serverless deploy only: the API could not start, e.g. the database is unreachable; retry shortly).
 - **CHANGED:** 409 covers every state limit (pending invitations, daily invitations, shortlist size, pending applications, revision rounds, the daily Talent card cap). 429 is only for time-window rate limiters.
 - IDs are UUIDs. Every path id goes through `parseId`, so a malformed UUID in a path is a 404 (never a 500). A malformed UUID in a query or body is a 400.
 - Every body and query is validated with zod. Unknown enum values are a 400. Query booleans are sent as `true` / `false`.
@@ -28,7 +28,7 @@ TypeScript shapes live in `frontend/src/api/types.ts` (it re-exports the domain 
 
 | Limiter | Key | Window | Limit (production) | Applies to |
 |---|---|---|---|---|
-| `authRateLimit` | IP | 15 min | 30 | `/api/auth/*` |
+| `authRateLimit` | IP | 15 min | 30 | `register`, `login`, `password` under `/api/auth` |
 | `apiRateLimit` **CHANGED** | user id when a session exists, else `ipKeyGenerator(req.ip)` (runs after `loadSession`) | 15 min | 3000 | all of `/api` |
 | `userRateLimit` **NEW**: Talent | user id (IP fallback via `ipKeyGenerator`) | 15 min | 120 | every `/api/company/talent*` and `/api/company/shortlist*` route |
 | `userRateLimit`: invite | user id | 15 min | 30 | `POST /api/company/projects/:id/invitations` |
@@ -84,7 +84,7 @@ scoreMatch(targetSkills, selfSkills, verified[]) → MatchBreakdown | null
 
 `dueDateFor(today, durationWeeks) = today + 7 × durationWeeks`. It is set on accept and on "Accept & start". A change request moves it to `GREATEST(due_date, today + 7)`.
 
-## Auth (unchanged)
+## Auth
 
 | Method | Path | Auth | Body | Response `data` |
 |---|---|---|---|---|
@@ -92,8 +92,16 @@ scoreMatch(targetSkills, selfSkills, verified[]) → MatchBreakdown | null
 | POST | `/api/auth/login` | — | `LoginInput` | `{ user: AuthUser }` |
 | POST | `/api/auth/logout` | — | — | `{ ok: true }` |
 | GET | `/api/auth/me` | any | — | `{ user: AuthUser }` or 401 |
+| POST | `/api/auth/password` **NEW** | any | `ChangePasswordInput` | `SignedOutSessions` |
+| POST | `/api/auth/logout-others` **NEW** | any | — | `SignedOutSessions` |
 
 Registering as `student` creates an empty `student_profiles` row. Registering as `company` creates a `companies` row owned by the user.
+
+Account settings (`/account` in the frontend, both roles):
+
+- `password` checks `currentPassword` (wrong → 400 `VALIDATION_ERROR`, details `[{ field: 'currentPassword', message: 'Current password is incorrect' }]`). `newPassword` follows the register rules (8–128) and must differ from the current one (400 on `newPassword`: `Choose a password different from the current one`). On success the hash is replaced and every **other** session of the user is deleted in the same transaction; the current session stays signed in.
+- `logout-others` deletes every other session of the user and keeps the current one.
+- Both answer `{ signedOutSessions: number }`, the number of sessions that ended.
 
 ## Projects (public)
 
@@ -587,6 +595,7 @@ Until W2 ships, unknown keys are stripped.
 
 - The file type is detected from its magic bytes (SVG and non-images → 400, too large → 413).
 - Files are stored under `backend/uploads/avatars/<uuid>.<ext>` and served at `/uploads/avatars/…`. The previous upload is deleted on replace.
+- With `UPLOADS_STORAGE=database` (the default on Vercel, whose disk is read-only) the bytes live in `uploaded_images` (migration 011) instead, under the same `/uploads/<folder>/<uuid>.<ext>` URLs, served with `Cache-Control: public, max-age=31536000, immutable`. Company logos (`/api/company/logo`) follow the same rule.
 - Students' photo lives in `student_profiles.avatar_url`, company users' in `users.avatar_url`. `AuthUser.avatarUrl` reflects it.
 
 ## Limits at a glance (v0.0.2)

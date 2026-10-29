@@ -32,10 +32,13 @@ export function assertResettable(databaseName: string, env: string): void {
   }
 }
 
-/** The demo data set ships accounts with one shared, documented password: never seed it into production. */
-export function assertDemoSeedAllowed(env: string): void {
-  if (env === 'production') {
-    throw new Error('Refusing to seed demo accounts (shared password) while NODE_ENV=production.');
+/**
+ * The demo data set ships accounts with one shared, documented password: never seed it into production, unless the
+ * deployment is a public demo and says so explicitly (SEED_DEMO_DATA=true, `allowInProduction`).
+ */
+export function assertDemoSeedAllowed(env: string, allowInProduction = false): void {
+  if (env === 'production' && !allowInProduction) {
+    throw new Error('Refusing to seed demo accounts (shared password) while NODE_ENV=production (set SEED_DEMO_DATA=true for a public demo).');
   }
 }
 

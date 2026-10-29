@@ -56,6 +56,7 @@ export const routes: RouteObject[] = [
       // v0.0.2
       page('company/talent', () => import('./pages/talent/TalentPage').then((m) => m.TalentPage), 'company'),
       page('messages', () => import('./pages/messages/MessagesPage').then((m) => m.MessagesPage), 'auth'),
+      page('account', () => import('./pages/account/AccountSettingsPage').then((m) => m.AccountSettingsPage), 'auth'),
       page('companies/:companyId', () => import('./pages/companies/CompanyPublicPage').then((m) => m.CompanyPublicPage)),
       page('verify/:code', () => import('./pages/verify/CertificatePage').then((m) => m.CertificatePage)),
       { path: '*', element: <NotFoundPage /> },

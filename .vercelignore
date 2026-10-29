@@ -1,0 +1,19 @@
+# Upload only what the Vercel build needs (allowlist). Everything else stays local:
+# secrets (.env), users' uploaded photos, backups, logs, design files, docs and notes.
+/*
+!api
+!backend
+!frontend
+!package.json
+!package-lock.json
+!vercel.json
+
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+backend/uploads
+backend/test
+**/*.test.ts
+**/*.test.tsx

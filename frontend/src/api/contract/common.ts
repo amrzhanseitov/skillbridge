@@ -9,7 +9,9 @@ export type ErrorCode =
   | 'CONFLICT'
   | 'RATE_LIMITED'
   | 'BAD_ORIGIN'
-  | 'INTERNAL_ERROR';
+  | 'INTERNAL_ERROR'
+  /** The API could not start (e.g. its database is unreachable); retry shortly. */
+  | 'SERVICE_UNAVAILABLE';
 
 export interface FieldIssue {
   readonly field: string;
@@ -54,4 +56,15 @@ export interface RegisterInput {
 export interface LoginInput {
   readonly email: string;
   readonly password: string;
+}
+
+/** POST /api/auth/password (deploy): the new password follows the register rules (8–128) and must differ. */
+export interface ChangePasswordInput {
+  readonly currentPassword: string;
+  readonly newPassword: string;
+}
+
+/** POST /api/auth/password and /api/auth/logout-others: how many other sessions were signed out. */
+export interface SignedOutSessions {
+  readonly signedOutSessions: number;
 }

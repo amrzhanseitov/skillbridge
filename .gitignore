@@ -21,3 +21,6 @@ playwright-report*/
 
 # Generated presentation files (shared separately)
 docs/presentations/
+
+# Vercel CLI link and local build output
+.vercel/

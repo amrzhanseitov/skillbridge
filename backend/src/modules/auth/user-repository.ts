@@ -42,9 +42,18 @@ export interface UserWithSecret {
   readonly passwordHash: string;
 }
 
+export interface UserCredentials {
+  readonly passwordHash: string;
+  /** Seeded demo account (users.is_demo): one documented password shared by every visitor. */
+  readonly isDemo: boolean;
+}
+
 export interface UserRepository {
   findByEmail(email: string): Promise<UserWithSecret | null>;
   findById(id: string): Promise<AuthUser | null>;
+  /** The stored password hash and demo flag of a user, or null when the user does not exist. */
+  credentialsOf(id: string): Promise<UserCredentials | null>;
+  setPasswordHash(id: string, passwordHash: string): Promise<void>;
   emailExists(email: string): Promise<boolean>;
   create(input: NewUser): Promise<string>;
   createStudentProfile(userId: string): Promise<void>;
@@ -61,6 +70,17 @@ export function createUserRepository(db: Queryable): UserRepository {
     async findById(id) {
       const { rows } = await db.query<UserRow>(`${USER_SELECT} WHERE u.id = $1`, [id]);
       return rows[0] ? toAuthUser(rows[0]) : null;
+    },
+    async credentialsOf(id) {
+      const { rows } = await db.query<{ password_hash: string; is_demo: boolean }>(
+        'SELECT password_hash, is_demo FROM users WHERE id = $1',
+        [id],
+      );
+      const row = rows[0];
+      return row ? { passwordHash: row.password_hash, isDemo: row.is_demo } : null;
+    },
+    async setPasswordHash(id, passwordHash) {
+      await db.query('UPDATE users SET password_hash = $2, updated_at = now() WHERE id = $1', [id, passwordHash]);
     },
     async emailExists(email) {
       const { rowCount } = await db.query('SELECT 1 FROM users WHERE lower(email) = lower($1)', [email]);

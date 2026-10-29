@@ -1,4 +1,4 @@
-import { Award, Building2, FolderKanban, LogOut, UserRound } from 'lucide-react';
+import { Award, Building2, FolderKanban, LogOut, Settings, UserRound } from 'lucide-react';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
@@ -16,13 +16,15 @@ interface MenuLink {
 
 function linksFor(user: AuthUser): readonly MenuLink[] {
   const icon = 'size-4 text-muted';
+  const account: MenuLink = { to: '/account', label: 'Account settings', icon: <Settings className={icon} aria-hidden /> };
   if (user.role === 'company') {
-    return [{ to: '/company', label: 'Company Console', icon: <Building2 className={icon} aria-hidden /> }];
+    return [{ to: '/company', label: 'Company Console', icon: <Building2 className={icon} aria-hidden /> }, account];
   }
   return [
     { to: '/profile', label: 'My Profile', icon: <UserRound className={icon} aria-hidden /> },
     { to: '/passport', label: 'Skill Passport', icon: <Award className={icon} aria-hidden /> },
     { to: '/my-projects', label: 'My Projects', icon: <FolderKanban className={icon} aria-hidden /> },
+    account,
   ];
 }
 

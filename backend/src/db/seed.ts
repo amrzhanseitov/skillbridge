@@ -188,9 +188,23 @@ export async function seedDatabase(db: Db, today: string = todayIsoDate()): Prom
   };
 }
 
+/** Shared by every instance that may seed at once: the transaction-scoped advisory lock that serialises them. */
+const DEMO_SEED_LOCK_KEY = 20_260_925;
+
+/**
+ * A public demo deployment (SEED_DEMO_DATA=true) seeds itself: the first instance to start fills an empty database,
+ * the others wait on the lock and then find users. Resolves to null when nothing was seeded.
+ */
+export async function seedDemoIfEmpty(db: Db): Promise<SeedSummary | null> {
+  return withTransaction(db, async (lock) => {
+    await lock.query('SELECT pg_advisory_xact_lock($1)', [DEMO_SEED_LOCK_KEY]);
+    return (await isDatabaseEmpty(lock)) ? seedDatabase(db) : null;
+  });
+}
+
 async function main(): Promise<void> {
   const config = loadConfig();
-  assertDemoSeedAllowed(config.env);
+  assertDemoSeedAllowed(config.env, config.seedDemoData);
   const db = createPool(config.databaseUrl);
   try {
     if (!(await isDatabaseEmpty(db))) {

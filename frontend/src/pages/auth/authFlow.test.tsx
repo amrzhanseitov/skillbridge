@@ -97,6 +97,7 @@ describe('auth pages inside the real route guards', () => {
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/projects'));
-    expect(screen.getByRole('heading', { name: 'Marketplace' })).toBeInTheDocument();
+    // The marketplace page is lazy: under a loaded test run its chunk can arrive after the navigation.
+    expect(await screen.findByRole('heading', { name: 'Marketplace' })).toBeInTheDocument();
   });
 });

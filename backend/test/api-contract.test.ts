@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type * as Contract from '../../frontend/src/api/types.js';
+import type { ErrorCode } from '../src/lib/errors.js';
 import type * as Api from '../src/types/api.js';
 
 /**
@@ -21,6 +22,7 @@ type Expect<T extends true> = T;
 
 type EnumChecks = [
   Expect<Same<Api.UserRole, Contract.UserRole>>,
+  Expect<Same<ErrorCode, Contract.ErrorCode>>,
   Expect<Same<Api.TeamSize, Contract.TeamSize>>,
   Expect<Same<Api.WorkFormat, Contract.WorkFormat>>,
   Expect<Same<Api.ProjectStatus, Contract.ProjectStatus>>,
@@ -110,6 +112,8 @@ type ResponseChecks = [
   // notifications
   Expect<Mirrors<Api.AppNotification, Contract.AppNotification>>,
   Expect<Mirrors<Api.NotificationList, Contract.NotificationList>>,
+  // account settings
+  Expect<Mirrors<Api.SignedOutSessions, Contract.SignedOutSessions>>,
 ];
 
 type RequestChecks = [
@@ -131,6 +135,7 @@ type RequestChecks = [
   Expect<Accepts<Api.DeclineInvitationInput, Contract.DeclineInvitationInput>>,
   Expect<Accepts<Api.SendMessageInput, Contract.SendMessageInput>>,
   Expect<Accepts<Api.ReportMessageInput, Contract.ReportMessageInput>>,
+  Expect<Accepts<Api.ChangePasswordInput, Contract.ChangePasswordInput>>,
 ];
 
 /** Fields that must never be declared on payloads seen by other people (see docs/api-contract.md, Privacy). */

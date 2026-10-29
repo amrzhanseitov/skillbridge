@@ -6,6 +6,8 @@ export interface SessionRepository {
   create(tokenHash: string, userId: string, expiresAt: Date): Promise<void>;
   findActiveUser(tokenHash: string): Promise<AuthUser | null>;
   delete(tokenHash: string): Promise<void>;
+  /** Signs the user out everywhere except the session `keepTokenHash`; resolves to how many sessions ended. */
+  deleteOthers(userId: string, keepTokenHash: string): Promise<number>;
   deleteExpired(): Promise<number>;
 }
 
@@ -29,6 +31,13 @@ export function createSessionRepository(db: Queryable): SessionRepository {
     },
     async delete(tokenHash) {
       await db.query('DELETE FROM sessions WHERE token_hash = $1', [tokenHash]);
+    },
+    async deleteOthers(userId, keepTokenHash) {
+      const { rowCount } = await db.query('DELETE FROM sessions WHERE user_id = $1 AND token_hash <> $2', [
+        userId,
+        keepTokenHash,
+      ]);
+      return rowCount ?? 0;
     },
     async deleteExpired() {
       const { rowCount } = await db.query('DELETE FROM sessions WHERE expires_at <= now()');

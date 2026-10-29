@@ -6,7 +6,9 @@ export type ErrorCode =
   | 'CONFLICT'
   | 'RATE_LIMITED'
   | 'BAD_ORIGIN'
-  | 'INTERNAL_ERROR';
+  | 'INTERNAL_ERROR'
+  /** Only from the serverless entry (serverless.ts) while the API cannot start, e.g. the database is unreachable. */
+  | 'SERVICE_UNAVAILABLE';
 
 export class AppError extends Error {
   readonly status: number;

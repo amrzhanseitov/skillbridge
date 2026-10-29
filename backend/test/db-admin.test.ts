@@ -36,6 +36,7 @@ describe('database administration helpers', () => {
     expect(() => assertDemoSeedAllowed('development')).not.toThrow();
     expect(() => assertDemoSeedAllowed('test')).not.toThrow();
     expect(() => assertDemoSeedAllowed('production')).toThrow(/refusing/i);
+    expect(() => assertDemoSeedAllowed('production', true)).not.toThrow();
   });
 
   it('ensureDatabaseExists is a no-op for an existing database', async () => {

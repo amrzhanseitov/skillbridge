@@ -34,7 +34,8 @@ function requiredText(raw: string, max: number, missing: string, label: string):
   return value.length > max ? `${label} must be at most ${max} characters` : undefined;
 }
 
-function newPasswordError(password: string): string | undefined {
+/** The register rules for a new password (8–128 characters), shared with Account settings. */
+export function newPasswordError(password: string): string | undefined {
   if (password.length < AUTH_LIMITS.passwordMin) return `Password must be at least ${AUTH_LIMITS.passwordMin} characters`;
   if (password.length > AUTH_LIMITS.passwordMax) return `Password must be at most ${AUTH_LIMITS.passwordMax} characters`;
   return undefined;
