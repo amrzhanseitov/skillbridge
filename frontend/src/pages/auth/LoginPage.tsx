@@ -21,12 +21,9 @@ import {
   type LoginField,
   type LoginValues,
 } from './authValidation';
-import { DemoAccounts } from './DemoAccounts';
+import { DemoAccounts, SHOW_DEMO_ACCOUNTS } from './DemoAccounts';
 import { resolveNextPath } from './nextPath';
 import { useAuthRedirect } from './useAuthRedirect';
-
-/** Demo credentials only in local dev builds, or when a demo deployment opts in explicitly. */
-const SHOW_DEMO_ACCOUNTS = import.meta.env.DEV || import.meta.env.VITE_SHOW_DEMO_ACCOUNTS === 'true';
 
 const FIELDS: readonly LoginField[] = ['email', 'password'];
 const SUBMIT_ID = 'login-submit';

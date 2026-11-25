@@ -2,6 +2,9 @@ import { Building2, GraduationCap, Sparkles } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import type { LoginValues } from './authValidation';
 
+/** Demo credentials only in local dev builds, or when a demo deployment opts in explicitly. */
+export const SHOW_DEMO_ACCOUNTS = import.meta.env.DEV || import.meta.env.VITE_SHOW_DEMO_ACCOUNTS === 'true';
+
 /** Seeded demo accounts (docs/seed-data.md) so reviewers can explore both sides of the product. */
 export const DEMO_ACCOUNTS = {
   student: { email: 'student@skillbridge.dev', password: 'skillbridge' },

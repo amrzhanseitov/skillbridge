@@ -5,6 +5,8 @@ import { errorMessage, isApiError } from '../../api/client';
 import { applicationsApi } from '../../api/endpoints';
 import { qk } from '../../api/queryKeys';
 import type { MyApplication, ProjectDetails } from '../../api/types';
+import { AiDraftButton } from '../../components/ai/AiDraftButton';
+import { draftMotivation } from '../../components/ai/mockAssistant';
 import { Button } from '../../components/ui/Button';
 import { Field, TextArea } from '../../components/ui/FormControls';
 import { Modal } from '../../components/ui/Modal';
@@ -130,6 +132,7 @@ export function ApplyModal({ open, onClose, project }: ApplyModalProps) {
             aria-describedby={cn(fieldError && `${fieldId}-error`, counterId)}
             placeholder={`Tell ${companyName} about relevant experience and what you would bring to this project.`}
           />
+          <AiDraftButton draft={() => draftMotivation(project.title, companyName)} onDraft={setMotivation} />
         </Field>
         {formError && (
           <p role="alert" className="rounded-lg bg-danger-bg px-3.5 py-2.5 text-13 font-medium text-danger-ink">

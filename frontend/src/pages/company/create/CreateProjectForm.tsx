@@ -1,5 +1,7 @@
 import { useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { AiDraftButton } from '../../../components/ai/AiDraftButton';
+import { draftProjectDescription } from '../../../components/ai/mockAssistant';
 import { Button, ButtonLink } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
 import { Field, Select, TextArea, TextInput } from '../../../components/ui/FormControls';
@@ -83,6 +85,10 @@ export function CreateProjectForm() {
             maxLength={L.descriptionMax}
             className="h-[120px] leading-[17px]!"
             invalid={Boolean(errors.description)}
+          />
+          <AiDraftButton
+            draft={() => draftProjectDescription(values.title)}
+            onDraft={(text) => update('description', text)}
           />
         </Field>
 

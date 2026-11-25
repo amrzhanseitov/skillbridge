@@ -1,4 +1,4 @@
-import { Briefcase, Menu, X } from 'lucide-react';
+import { Briefcase, Compass, Menu, X } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useUnreadMessagesCount } from '../../api/useUnreadMessagesCount';
@@ -148,7 +148,22 @@ function MobileMenu({ items, pathname, signedIn, hasUnreadMessages }: MobileMenu
   );
 }
 
-export function TopNav() {
+function TourButton({ onClick }: { readonly onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Take the tour"
+      title="Take the tour"
+      className="flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-13 font-semibold text-body hover:bg-subtle hover:text-navy"
+    >
+      <Compass className="size-4" aria-hidden />
+      <span className="hidden xl:inline">Tour</span>
+    </button>
+  );
+}
+
+export function TopNav({ onStartTour }: { readonly onStartTour: () => void }) {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const items = navItemsFor(user?.role);
@@ -173,6 +188,7 @@ export function TopNav() {
           ))}
         </div>
         <div className="flex items-center gap-4">
+          <TourButton onClick={onStartTour} />
           {user ? (
             <>
               <NotificationsMenu />
