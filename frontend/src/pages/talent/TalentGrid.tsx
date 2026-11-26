@@ -65,7 +65,7 @@ interface CardListProps<T> {
 
 export function CardList<T>({ items, keyOf, render, label, dimmed = false }: CardListProps<T>) {
   return (
-    <ul aria-label={label} aria-busy={dimmed || undefined} className={cn(TALENT_GRID, 'transition-opacity', dimmed && 'opacity-60')}>
+    <ul aria-label={label} aria-busy={dimmed || undefined} className={cn(TALENT_GRID, 'stagger transition-opacity', dimmed && 'opacity-60')}>
       {items.map((item) => (
         <li key={keyOf(item)} className="grid min-w-0">
           {render(item)}

@@ -68,6 +68,7 @@
 
   --animate-fade-in: fade-in 140ms ease-out;
   --animate-pop-in: pop-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-page-in: page-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes fade-in {
     from {
@@ -75,6 +76,18 @@
     }
     to {
       opacity: 1;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
     }
   }
   @keyframes pop-in {
@@ -116,5 +129,38 @@
   dialog::backdrop {
     background: rgb(15 23 42 / 0.45);
     backdrop-filter: blur(2px);
+  }
+}
+
+/* Card grids: items rise in one after another (first 12 staggered), lift on hover. */
+@utility stagger {
+  & > * {
+    animation: rise 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    transition: transform 180ms ease-out, filter 180ms ease-out;
+  }
+  & > *:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 10px 18px rgb(15 23 42 / 0.08));
+  }
+  & > *:nth-child(2) { animation-delay: 40ms; }
+  & > *:nth-child(3) { animation-delay: 80ms; }
+  & > *:nth-child(4) { animation-delay: 120ms; }
+  & > *:nth-child(5) { animation-delay: 160ms; }
+  & > *:nth-child(6) { animation-delay: 200ms; }
+  & > *:nth-child(7) { animation-delay: 240ms; }
+  & > *:nth-child(8) { animation-delay: 280ms; }
+  & > *:nth-child(9) { animation-delay: 320ms; }
+  & > *:nth-child(10) { animation-delay: 360ms; }
+  & > *:nth-child(11) { animation-delay: 400ms; }
+  & > *:nth-child(12) { animation-delay: 440ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
   }
 }

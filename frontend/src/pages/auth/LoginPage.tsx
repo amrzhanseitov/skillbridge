@@ -7,6 +7,7 @@ import type { LoginInput } from '../../api/types';
 import { homePathFor, useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
 import { Field, TextInput } from '../../components/ui/FormControls';
+import { cn } from '../../lib/cn';
 import { useDocumentTitle } from '../../lib/useDocumentTitle';
 import { AuthLayout } from './AuthLayout';
 import { AuthHeading, Divider, FormAlert, PasswordInput } from './authUi';
@@ -23,6 +24,7 @@ import {
 } from './authValidation';
 import { DemoAccounts, SHOW_DEMO_ACCOUNTS } from './DemoAccounts';
 import { resolveNextPath } from './nextPath';
+import { TYPING_FIELD, useTypeFill } from './typeFill';
 import { useAuthRedirect } from './useAuthRedirect';
 
 const FIELDS: readonly LoginField[] = ['email', 'password'];
@@ -55,17 +57,25 @@ export function LoginPage() {
     },
   });
   const busy = mutation.isPending || mutation.isSuccess;
+  const typer = useTypeFill<LoginField>();
 
   const update = (field: LoginField, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => withoutField(current, field));
   };
 
-  const fillDemo = (account: LoginValues) => {
-    setValues(account);
+  /** Types the account in, then signs in with it, so the demo needs one click. */
+  const fillDemo = async (account: LoginValues) => {
+    setValues({ email: '', password: '' });
     setErrors({});
     setFormError(null);
+    const typed = await typer.run(
+      FIELDS.map((field) => ({ field, value: account[field] })),
+      (field, value) => setValues((current) => ({ ...current, [field]: value })),
+    );
+    if (!typed) return;
     document.getElementById(SUBMIT_ID)?.focus();
+    mutation.mutate(toLoginInput(account));
   };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -102,6 +112,7 @@ export function LoginPage() {
               value={values.email}
               onChange={(event) => update('email', event.target.value)}
               invalid={Boolean(errors.email)}
+              className={cn(typer.active === 'email' && TYPING_FIELD)}
             />
           </Field>
           <Field label="Password" htmlFor="password" error={errors.password}>
@@ -112,6 +123,7 @@ export function LoginPage() {
               value={values.password}
               onChange={(event) => update('password', event.target.value)}
               invalid={Boolean(errors.password)}
+              className={cn(typer.active === 'password' && TYPING_FIELD)}
             />
           </Field>
           <Button id={SUBMIT_ID} type="submit" size="xl" fullWidth loading={busy} className="mt-1">
@@ -127,7 +139,7 @@ export function LoginPage() {
         {SHOW_DEMO_ACCOUNTS && (
           <>
             <Divider label="or explore a demo" />
-            <DemoAccounts onPick={fillDemo} disabled={busy} />
+            <DemoAccounts onPick={(account) => void fillDemo(account)} disabled={busy || typer.typing} />
           </>
         )}
       </div>

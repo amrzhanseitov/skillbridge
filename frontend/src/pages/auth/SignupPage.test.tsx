@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { toast } from 'sonner';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../api/client';
 import type { AuthUser, RegisterInput } from '../../api/types';
 import { companyUser, renderWithProviders, studentUser } from '../../test/render';
@@ -21,6 +21,10 @@ async function fillStudent(user: ReturnType<typeof userEvent.setup>) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 describe('SignupPage', () => {
@@ -134,5 +138,21 @@ describe('SignupPage', () => {
     await user.click(screen.getByRole('button', { name: 'Create account' }));
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/projects/p1'));
+  });
+
+  it('types sample company data in without submitting it', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+    const register = vi.fn();
+    renderSignup('/signup?role=company', register);
+    const user = userEvent.setup();
+
+    await user.click(screen.getByRole('button', { name: 'Fill test data' }));
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Create account' })).toHaveFocus());
+    expect(screen.getByLabelText('Full name')).toHaveValue('Dana Seitkali');
+    expect(screen.getByLabelText('Company name')).toHaveValue('Nomad Labs');
+    expect(screen.getByLabelText<HTMLInputElement>('Work email').value).toMatch(/^dana\.\d{4}@nomadlabs\.test$/);
+    expect(screen.getByLabelText('Password')).toHaveValue('skillbridge-test');
+    expect(register).not.toHaveBeenCalled();
   });
 });

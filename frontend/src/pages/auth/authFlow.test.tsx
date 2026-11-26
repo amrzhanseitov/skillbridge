@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { useMemo, useState, type ReactNode } from 'react';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AuthUser } from '../../api/types';
 import { AuthContext, type AuthContextValue } from '../../auth/AuthProvider';
 import { GuestOnly, RequireAuth } from '../../auth/guards';
@@ -59,6 +59,12 @@ function renderApp(initialEntry: string, account: AuthUser) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  // Demo buttons type the account in; reduced motion makes that instant.
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 describe('auth pages inside the real route guards', () => {
@@ -67,7 +73,6 @@ describe('auth pages inside the real route guards', () => {
     const { router, visited } = renderApp('/login?next=%2Fcompany', companyUser);
 
     await user.click(screen.getByRole('button', { name: 'Company demo' }));
-    await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
     expect(await screen.findByRole('heading', { name: 'Company console' })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/company');
@@ -94,7 +99,6 @@ describe('auth pages inside the real route guards', () => {
     const { router } = renderApp('/login?next=%2F%09%2Fevil.com', studentUser);
 
     await user.click(screen.getByRole('button', { name: 'Student demo' }));
-    await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/projects'));
     // The marketplace page is lazy: under a loaded test run its chunk can arrive after the navigation.

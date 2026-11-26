@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { WandSparkles } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
@@ -7,9 +8,10 @@ import type { RegisterInput, UserRole } from '../../api/types';
 import { useAuth } from '../../auth/useAuth';
 import { Button } from '../../components/ui/Button';
 import { Field, TextInput } from '../../components/ui/FormControls';
+import { cn } from '../../lib/cn';
 import { useDocumentTitle } from '../../lib/useDocumentTitle';
 import { AuthLayout, COMPANY_BENEFITS, STUDENT_BENEFITS } from './AuthLayout';
-import { AuthHeading, FormAlert, PasswordInput } from './authUi';
+import { AuthHeading, Divider, FormAlert, PasswordInput } from './authUi';
 import {
   AUTH_LIMITS,
   apiFieldErrors,
@@ -21,11 +23,14 @@ import {
   type SignupField,
   type SignupValues,
 } from './authValidation';
+import { SHOW_DEMO_ACCOUNTS, signupTestData } from './DemoAccounts';
 import { RoleSelector } from './RoleSelector';
 import { resolveNextPath } from './nextPath';
+import { TYPING_FIELD, useTypeFill } from './typeFill';
 import { useAuthRedirect } from './useAuthRedirect';
 
 const FIELDS: readonly SignupField[] = ['fullName', 'companyName', 'email', 'password'];
+const SUBMIT_ID = 'signup-submit';
 const DUPLICATE_EMAIL = 'An account with this email already exists';
 
 /** Where a brand-new account goes when there is no `?next`. */
@@ -73,6 +78,8 @@ export function SignupPage() {
     },
   });
   const busy = mutation.isPending || mutation.isSuccess;
+  const typer = useTypeFill<SignupField>();
+  const typingClass = (field: SignupField) => cn(typer.active === field && TYPING_FIELD);
 
   const update = (field: SignupField, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -82,6 +89,20 @@ export function SignupPage() {
   const changeRole = (role: UserRole) => {
     setValues((current) => ({ ...current, role }));
     setErrors((current) => withoutField(current, 'companyName'));
+  };
+
+  /** Types sample data for the chosen role; the user still presses "Create account" (it creates a real row). */
+  const fillTestData = async () => {
+    const sample = signupTestData(values.role);
+    const fields = FIELDS.filter((field) => field !== 'companyName' || isCompany);
+    setValues((current) => ({ ...current, fullName: '', companyName: '', email: '', password: '' }));
+    setErrors({});
+    setFormError(null);
+    const typed = await typer.run(
+      fields.map((field) => ({ field, value: sample[field] })),
+      (field, value) => setValues((current) => ({ ...current, [field]: value })),
+    );
+    if (typed) document.getElementById(SUBMIT_ID)?.focus();
   };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -105,7 +126,7 @@ export function SignupPage() {
         <AuthHeading title="Create your account" subtitle="Join SkillBridge in less than a minute." />
         <form noValidate onSubmit={onSubmit} className="flex flex-col gap-5" aria-label="Create account">
           {formError && <FormAlert>{formError}</FormAlert>}
-          <RoleSelector value={values.role} onChange={changeRole} />
+          <RoleSelector value={values.role} onChange={typer.typing ? () => undefined : changeRole} />
           <Field label="Full name" htmlFor="fullName" error={errors.fullName}>
             <TextInput
               id="fullName"
@@ -115,6 +136,7 @@ export function SignupPage() {
               value={values.fullName}
               onChange={(event) => update('fullName', event.target.value)}
               invalid={Boolean(errors.fullName)}
+              className={typingClass('fullName')}
             />
           </Field>
           {isCompany && (
@@ -127,6 +149,7 @@ export function SignupPage() {
                 value={values.companyName}
                 onChange={(event) => update('companyName', event.target.value)}
                 invalid={Boolean(errors.companyName)}
+                className={typingClass('companyName')}
               />
             </Field>
           )}
@@ -143,6 +166,7 @@ export function SignupPage() {
               value={values.email}
               onChange={(event) => update('email', event.target.value)}
               invalid={Boolean(errors.email)}
+              className={typingClass('email')}
             />
           </Field>
           <Field
@@ -158,9 +182,10 @@ export function SignupPage() {
               value={values.password}
               onChange={(event) => update('password', event.target.value)}
               invalid={Boolean(errors.password)}
+              className={typingClass('password')}
             />
           </Field>
-          <Button type="submit" size="xl" fullWidth loading={busy} className="mt-1">
+          <Button id={SUBMIT_ID} type="submit" size="xl" fullWidth loading={busy} className="mt-1">
             Create account
           </Button>
         </form>
@@ -170,6 +195,21 @@ export function SignupPage() {
             Sign in
           </Link>
         </p>
+        {SHOW_DEMO_ACCOUNTS && (
+          <>
+            <Divider label="or try it with test data" />
+            <Button
+              variant="secondary"
+              size="lg"
+              fullWidth
+              icon={<WandSparkles nonScalingStroke className="size-4 shrink-0 text-warning" aria-hidden />}
+              onClick={() => void fillTestData()}
+              disabled={busy || typer.typing}
+            >
+              {typer.typing ? 'Typing test data…' : 'Fill test data'}
+            </Button>
+          </>
+        )}
       </div>
     </AuthLayout>
   );

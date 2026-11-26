@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { toast } from 'sonner';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../api/client';
 import type { LoginInput } from '../../api/types';
 import { companyUser, renderWithProviders, studentUser } from '../../test/render';
@@ -23,6 +23,10 @@ async function fillAndSubmit(email: string, password: string) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 describe('LoginPage', () => {
@@ -82,18 +86,16 @@ describe('LoginPage', () => {
     expect(login).not.toHaveBeenCalled();
   });
 
-  it('fills the demo accounts', async () => {
-    renderLogin('/login', vi.fn());
+  it('types a demo account in and signs in with it', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+    const login = vi.fn().mockResolvedValue(companyUser);
+    const { router } = renderLogin('/login', login);
     const user = userEvent.setup();
 
-    await user.click(screen.getByRole('button', { name: 'Student demo' }));
-    expect(screen.getByLabelText('Email')).toHaveValue('student@skillbridge.dev');
-    expect(screen.getByLabelText('Password')).toHaveValue('skillbridge');
-    expect(screen.getByRole('button', { name: 'Sign in' })).toHaveFocus();
-
     await user.click(screen.getByRole('button', { name: 'Company demo' }));
-    expect(screen.getByLabelText('Email')).toHaveValue('company@skillbridge.dev');
-    expect(screen.getByLabelText('Password')).toHaveValue('skillbridge');
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/company'));
+    expect(login).toHaveBeenCalledWith({ email: 'company@skillbridge.dev', password: 'skillbridge' });
   });
 
   it('toggles password visibility', async () => {

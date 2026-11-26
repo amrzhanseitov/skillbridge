@@ -28,10 +28,11 @@ interface PasswordInputProps {
   readonly autoComplete: 'current-password' | 'new-password';
   readonly invalid?: boolean;
   readonly placeholder?: string;
+  readonly className?: string;
 }
 
 /** Password field with a show/hide toggle inside the input. */
-export function PasswordInput({ id, value, onChange, autoComplete, invalid, placeholder }: PasswordInputProps) {
+export function PasswordInput({ id, value, onChange, autoComplete, invalid, placeholder, className }: PasswordInputProps) {
   const [visible, setVisible] = useState(false);
   return (
     <TextInput
@@ -43,6 +44,7 @@ export function PasswordInput({ id, value, onChange, autoComplete, invalid, plac
       autoComplete={autoComplete}
       placeholder={placeholder}
       invalid={invalid}
+      className={className}
       spellCheck={false}
       autoCapitalize="none"
       trailing={

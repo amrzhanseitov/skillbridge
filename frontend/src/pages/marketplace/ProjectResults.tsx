@@ -84,7 +84,7 @@ export function ProjectResults({ query, filtered, onClearFilters }: ProjectResul
       </p>
       <ul
         aria-busy={list.isPlaceholderData || undefined}
-        className={cn(GRID, 'transition-opacity', list.isPlaceholderData && 'opacity-60')}
+        className={cn(GRID, 'stagger transition-opacity', list.isPlaceholderData && 'opacity-60')}
       >
         {projects.map((project) => (
           <li key={project.id} className="grid">
