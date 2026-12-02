@@ -41,6 +41,7 @@ type EnumChecks = [
   Expect<Same<Api.InvitationDeclineReason, Contract.InvitationDeclineReason>>,
   Expect<Same<Api.MyInvitationsFilter, Contract.MyInvitationsFilter>>,
   Expect<Same<Api.UnavailableProjectReason, Contract.UnavailableProjectReason>>,
+  Expect<Same<Api.AssistantRole, Contract.AssistantRole>>,
 ];
 
 type ResponseChecks = [
@@ -112,6 +113,9 @@ type ResponseChecks = [
   // notifications
   Expect<Mirrors<Api.AppNotification, Contract.AppNotification>>,
   Expect<Mirrors<Api.NotificationList, Contract.NotificationList>>,
+  // AI assistant
+  Expect<Mirrors<Api.AssistantMessage, Contract.AssistantMessage>>,
+  Expect<Mirrors<Api.AssistantReply, Contract.AssistantReply>>,
   // account settings
   Expect<Mirrors<Api.SignedOutSessions, Contract.SignedOutSessions>>,
 ];
@@ -136,6 +140,7 @@ type RequestChecks = [
   Expect<Accepts<Api.SendMessageInput, Contract.SendMessageInput>>,
   Expect<Accepts<Api.ReportMessageInput, Contract.ReportMessageInput>>,
   Expect<Accepts<Api.ChangePasswordInput, Contract.ChangePasswordInput>>,
+  Expect<Accepts<Api.AssistantChatInput, Contract.AssistantChatInput>>,
 ];
 
 /** Fields that must never be declared on payloads seen by other people (see docs/api-contract.md, Privacy). */

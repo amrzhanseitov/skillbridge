@@ -1,7 +1,7 @@
 import { useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { AiDraftButton } from '../../../components/ai/AiDraftButton';
-import { draftProjectDescription } from '../../../components/ai/mockAssistant';
+import { projectDescriptionPrompt } from '../../../components/ai/assistantPrompts';
 import { Button, ButtonLink } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
 import { Field, Select, TextArea, TextInput } from '../../../components/ui/FormControls';
@@ -87,7 +87,7 @@ export function CreateProjectForm() {
             invalid={Boolean(errors.description)}
           />
           <AiDraftButton
-            draft={() => draftProjectDescription(values.title)}
+            prompt={() => projectDescriptionPrompt(values.title)}
             onDraft={(text) => update('description', text)}
           />
         </Field>

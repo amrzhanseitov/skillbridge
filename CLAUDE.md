@@ -13,7 +13,7 @@ SkillBridge — платформа, где студенты набирают р�
 
 - Монорепо на npm workspaces: `backend/`, `frontend/`. Нужен Node >= 22.22 (`.nvmrc` = 22.22.2). Шелл по умолчанию может быть на Node 18 — слишком старый для Vite 8 и React Router 8.
 - Фронтенд: React 19, TypeScript 7, Vite 8, React Router 8, TanStack Query 5, Tailwind CSS 4, lucide-react, sonner. Страницы в `frontend/src/pages`, компоненты в `src/components`, API-клиент и типы контракта в `src/api`, токены дизайна из Figma в `src/styles/index.css`. Страницы грузятся лениво.
-- Бэкенд: Express 5, TypeScript 7, zod 4, pino, helmet, express-rate-limit, драйвер `pg`, SQL-миграции без ORM. Домены в `backend/src/modules` (applications, auth, avatars, certificates, companies, company, invitations, messages, notifications, projects, students, talent), миграции в `backend/src/db/migrations`, демо-данные в `backend/src/db/seed*.ts`.
+- Бэкенд: Express 5, TypeScript 7, zod 4, pino, helmet, express-rate-limit, драйвер `pg`, SQL-миграции без ORM. Домены в `backend/src/modules` (applications, assistant, auth, avatars, certificates, companies, company, invitations, messages, notifications, projects, students, talent), миграции в `backend/src/db/migrations`, демо-данные в `backend/src/db/seed*.ts`.
 - Сессии: httpOnly-cookie, пароли scrypt, SameSite=Lax плюс проверка Origin, rate limiting, helmet/CSP.
 - Тесты: Vitest 5, Testing Library, Supertest, Playwright (`e2e/`).
 - `api/index.mjs` — Vercel-функция-обёртка над `backend/dist/serverless.js`.
@@ -58,7 +58,7 @@ npm run typecheck -w backend   # типы (аналогично -w frontend)
 
 - Один проект: статика из `frontend/dist`, весь Express-API — одна функция `api/index.mjs` → `backend/dist/serverless.js`. Конфиг в `vercel.json`: rewrites `/api/*` и `/uploads/*` на функцию, остальное на `index.html`, заголовки безопасности и CSP для статики.
 - База: Neon (Free, Франкфурт), подключена через вкладку Storage проекта с префиксом `DATABASE`, отсюда `DATABASE_URL`.
-- Переменные проекта: `NODEJS_HELPERS=0`, `VITE_SHOW_DEMO_ACCOUNTS=true`, `SEED_DEMO_DATA=true` (первый запрос к пустой базе сам засеет демо-данные). `CLIENT_ORIGIN` нужен только для собственного домена. Значения секретов в репозитории не хранятся — они в настройках проекта Vercel (Settings → Environment Variables) и в локальном `backend/.env`.
+- Переменные проекта: `NODEJS_HELPERS=0`, `VITE_SHOW_DEMO_ACCOUNTS=true`, `SEED_DEMO_DATA=true` (первый запрос к пустой базе сам засеет демо-данные), `AI_API_KEY` для AI-ассистента (без него чат и «Draft with AI» отвечают 503; `AI_BASE_URL`/`AI_MODEL` по умолчанию OpenRouter и бесплатная Gemma 4 `google/gemma-4-31b-it:free`). `CLIENT_ORIGIN` нужен только для собственного домена. Значения секретов в репозитории не хранятся — они в настройках проекта Vercel (Settings → Environment Variables) и в локальном `backend/.env`.
 - При `VERCEL=1` сами включаются `NODE_ENV=production`, `COOKIE_SECURE=true`, `TRUST_PROXY=1`, `UPLOADS_STORAGE=database`, `DATABASE_POOL_MAX=3`.
 - Диск на Vercel read-only, поэтому фото и логотипы лежат в Postgres (`uploaded_images`) под теми же адресами `/uploads/…`.
 - Функция при первом запросе применяет миграции (advisory lock) и чистит просроченные сессии; при недоступной базе отдаёт JSON 503.

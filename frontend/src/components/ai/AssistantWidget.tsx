@@ -1,29 +1,45 @@
+import { useMutation } from '@tanstack/react-query';
 import { Send, Sparkles, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { errorMessage } from '../../api/client';
+import { assistantApi } from '../../api/endpoints';
+import type { AssistantMessage } from '../../api/types';
 import { useAuth } from '../../auth/useAuth';
 import { cn } from '../../lib/cn';
-import { mockReply, suggestionsFor } from './mockAssistant';
+import { suggestionsFor } from './assistantPrompts';
 
 interface ChatMessage {
   readonly id: number;
-  readonly from: 'user' | 'ai';
+  /** `error` bubbles are shown but never sent back to the model. */
+  readonly from: 'user' | 'ai' | 'error';
   readonly text: string;
 }
 
-const THINKING_MS = 900;
+/** The API takes at most 20 messages of up to 2000 chars each (docs/api-contract.md, "AI assistant"). */
+const HISTORY_LIMIT = 20;
+const TEXT_LIMIT = 2000;
 
-/** Floating mock AI chat (bottom-right). Answers come from canned rules, see mockAssistant.ts. */
+function historyOf(messages: readonly ChatMessage[]): AssistantMessage[] {
+  return messages
+    .filter((message) => message.from !== 'error')
+    .slice(-HISTORY_LIMIT)
+    .map((message): AssistantMessage => ({
+      role: message.from === 'user' ? 'user' : 'assistant',
+      text: message.text.slice(0, TEXT_LIMIT),
+    }));
+}
+
+/** Floating AI chat (bottom-right): the conversation goes to POST /api/assistant/chat. */
 export function AssistantWidget() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
-  const [thinking, setThinking] = useState(false);
   const [messages, setMessages] = useState<readonly ChatMessage[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<number | undefined>(undefined);
+  const chat = useMutation({ mutationFn: assistantApi.chat });
+  const thinking = chat.isPending;
   const ctx = { role: user?.role, firstName: user?.fullName.trim().split(/\s+/)[0] };
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages, thinking]);
@@ -31,13 +47,16 @@ export function AssistantWidget() {
   const ask = (question: string) => {
     const text = question.trim();
     if (!text || thinking) return;
+    const asked = [...messages, { id: messages.length, from: 'user' as const, text }];
     setDraft('');
-    setMessages((current) => [...current, { id: current.length, from: 'user', text }]);
-    setThinking(true);
-    timer.current = window.setTimeout(() => {
-      setMessages((current) => [...current, { id: current.length, from: 'ai', text: mockReply(text, ctx) }]);
-      setThinking(false);
-    }, THINKING_MS);
+    setMessages(asked);
+    chat.mutate(
+      { messages: historyOf(asked) },
+      {
+        onSuccess: (reply) => setMessages((current) => [...current, { id: current.length, from: 'ai', text: reply }]),
+        onError: (error) => setMessages((current) => [...current, { id: current.length, from: 'error', text: errorMessage(error) }]),
+      },
+    );
   };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -68,7 +87,7 @@ export function AssistantWidget() {
           <Sparkles className="size-4" aria-hidden />
           <div className="flex flex-col">
             <span className="text-14 font-semibold">SkillBridge AI</span>
-            <span className="text-11 text-white/70">Demo mode · answers are pre-written</span>
+            <span className="text-11 text-white/70">AI can make mistakes</span>
           </div>
         </div>
         <button type="button" onClick={() => setOpen(false)} aria-label="Close AI assistant" className="rounded-lg p-1.5 hover:bg-white/10">
@@ -107,6 +126,7 @@ export function AssistantWidget() {
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           placeholder="Ask anything…"
+          maxLength={TEXT_LIMIT}
           aria-label="Message to AI assistant"
           className="h-10 flex-1 rounded-lg border border-line px-3 text-14 text-ink outline-none focus:border-navy"
         />
@@ -128,7 +148,9 @@ function Bubble({ from, children }: { readonly from: ChatMessage['from']; readon
     <p
       className={cn(
         'max-w-[85%] rounded-2xl px-3.5 py-2.5 text-13 leading-[1.5] whitespace-pre-line',
-        from === 'user' ? 'self-end bg-navy text-white' : 'self-start bg-subtle text-body',
+        from === 'user' ? 'self-end bg-navy text-white' : 'self-start bg-subtle',
+        from === 'ai' && 'text-body',
+        from === 'error' && 'text-danger-ink',
       )}
     >
       {children}

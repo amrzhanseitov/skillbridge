@@ -3,6 +3,8 @@ import type {
   AcceptInvitationInput,
   ApplicationEvent,
   ApplyInput,
+  AssistantChatInput,
+  AssistantReply,
   AuthUser,
   ChangePasswordInput,
   Certificate,
@@ -172,6 +174,11 @@ export const notificationsApi = {
   readAll: () => http.post<{ unreadCount: number }>('/api/notifications/read-all'),
   /** v0.0.2: marks one notification read (404 when it is not yours). */
   read: (notificationId: string) => http.post<{ unreadCount: number }>(`/api/notifications/${id(notificationId)}/read`),
+};
+
+/** Any signed-in user; 20 requests / 10 min. 503 when the server has no model or the free quota is used up. */
+export const assistantApi = {
+  chat: (input: AssistantChatInput) => http.post<AssistantReply>('/api/assistant/chat', input).then((d) => d.reply),
 };
 
 // ===================== v0.0.2 =====================

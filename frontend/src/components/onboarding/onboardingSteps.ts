@@ -9,7 +9,7 @@ export interface OnboardingStep {
   readonly points: readonly string[];
 }
 
-/** Presentation tour content per role; the last step always introduces the (mock) AI assistant. */
+/** Presentation tour content per role; the last step always introduces the AI assistant. */
 export const ONBOARDING_STEPS: Record<UserRole, readonly OnboardingStep[]> = {
   student: [
     {

@@ -7,7 +7,7 @@ export type ErrorCode =
   | 'RATE_LIMITED'
   | 'BAD_ORIGIN'
   | 'INTERNAL_ERROR'
-  /** Only from the serverless entry (serverless.ts) while the API cannot start, e.g. the database is unreachable. */
+  /** The serverless entry (serverless.ts) while the API cannot start, or the AI assistant without a key or a working provider. */
   | 'SERVICE_UNAVAILABLE';
 
 export class AppError extends Error {

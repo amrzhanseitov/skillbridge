@@ -14,7 +14,7 @@ TypeScript shapes live in `frontend/src/api/types.ts` (it re-exports the domain 
   - success: `{ "success": true, "data": <T>, "error": null }` (+ `meta: { total, page, limit }` for paginated lists)
   - failure: `{ "success": false, "data": null, "error": { "code", "message", "details"? } }`; `details` is `FieldIssue[]` for validation errors.
 - Auth: httpOnly cookie `sb_session` (SameSite=Lax). State-changing requests must carry an allowed `Origin`.
-- Status codes: 200 OK, 201 created, 400 `VALIDATION_ERROR`, 401 `UNAUTHORIZED` (not signed in), 403 `FORBIDDEN` (wrong role / not the owner), 404 `NOT_FOUND`, 409 `CONFLICT` (duplicate, invalid state transition, or a state quota), 429 `RATE_LIMITED`, 503 `SERVICE_UNAVAILABLE` (serverless deploy only: the API could not start, e.g. the database is unreachable; retry shortly).
+- Status codes: 200 OK, 201 created, 400 `VALIDATION_ERROR`, 401 `UNAUTHORIZED` (not signed in), 403 `FORBIDDEN` (wrong role / not the owner), 404 `NOT_FOUND`, 409 `CONFLICT` (duplicate, invalid state transition, or a state quota), 429 `RATE_LIMITED`, 503 `SERVICE_UNAVAILABLE` (the serverless API could not start, e.g. the database is unreachable, or the AI assistant has no model or its provider failed; retry shortly).
 - **CHANGED:** 409 covers every state limit (pending invitations, daily invitations, shortlist size, pending applications, revision rounds, the daily Talent card cap). 429 is only for time-window rate limiters.
 - IDs are UUIDs. Every path id goes through `parseId`, so a malformed UUID in a path is a 404 (never a 500). A malformed UUID in a query or body is a 400.
 - Every body and query is validated with zod. Unknown enum values are a 400. Query booleans are sent as `true` / `false`.
@@ -34,6 +34,7 @@ TypeScript shapes live in `frontend/src/api/types.ts` (it re-exports the domain 
 | `userRateLimit`: invite | user id | 15 min | 30 | `POST /api/company/projects/:id/invitations` |
 | `userRateLimit`: send message | user id | 10 min | 30 | `POST /api/applications/:id/messages` |
 | `userRateLimit`: report | user id | 60 min | 10 | `POST /api/messages/:id/report` |
+| `userRateLimit`: AI assistant | user id | 10 min | 20 | `POST /api/assistant/chat` |
 
 All limiters are skipped in tests. Over the limit: 429 `Too many requests, please try again in a few minutes`.
 
@@ -448,6 +449,17 @@ Notifications are created on (v0.0.1):
 | one-time notice (migration) | every student | `New: let companies find you and invite you to projects. Turn it on in Edit profile → Visibility.` | `/profile/edit#visibility` |
 | one-time notice (migration) | every company owner | `New: Find Talent — search verified students and invite them to your projects` | `/company/talent` |
 
+## AI assistant (any signed-in user)
+
+| Method | Path | Response `data` |
+|---|---|---|
+| POST | `/api/assistant/chat` | `AssistantReply` `{ reply }` |
+
+- Body `AssistantChatInput`: `messages` 1-20 items, oldest first, each `{ role: 'user' | 'assistant', text }` with 1-2000 chars. The client cannot send a `system` message (400).
+- The server forwards the conversation to any OpenAI-compatible chat API (`AI_BASE_URL`/chat/completions, model `AI_MODEL`, key `AI_API_KEY`; defaults: OpenRouter, `google/gemma-4-31b-it:free`). The system prompt adds the user's role, first name and SkillBridge facts from the session, never from the body. The model sees no database data.
+- The chat widget and the "Draft with AI" buttons (motivation in Apply, description in Create Project) both use this endpoint.
+- 503 `SERVICE_UNAVAILABLE`: `The AI assistant is not configured on this server yet.` (no `AI_API_KEY`), `The free AI limit is used up for now. Please try again later.` (provider 429), `The AI assistant is unavailable right now. Please try again in a minute.` (any other provider failure or a 25 s timeout).
+
 ## Company console (company role only)
 
 | Method | Path | Body | Response `data` |
@@ -611,6 +623,7 @@ Until W2 ships, unknown keys are stripped.
 | Talent cards per rolling 24 h | 300 (unverified only) | 409 |
 | Shortlist | 200 rows; note 0–2000; 0–8 tags of 1–24 chars | 409 / 400 |
 | Message body | 1–2000 chars | 400 |
+| AI assistant conversation | 1-20 messages of 1-2000 chars | 400 |
 | Pending (`applied`) applications per student | 10 | 409 |
 | Change requests per application | 2 | 409 |
 | Decline / leave reason | 0–500 chars | 400 |

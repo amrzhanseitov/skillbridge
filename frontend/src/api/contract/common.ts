@@ -10,7 +10,7 @@ export type ErrorCode =
   | 'RATE_LIMITED'
   | 'BAD_ORIGIN'
   | 'INTERNAL_ERROR'
-  /** The API could not start (e.g. its database is unreachable); retry shortly. */
+  /** The API could not start (e.g. its database is unreachable), or the AI assistant is unavailable; retry shortly. */
   | 'SERVICE_UNAVAILABLE';
 
 export interface FieldIssue {

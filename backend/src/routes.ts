@@ -2,6 +2,7 @@ import type { Express } from 'express';
 import type { AppDeps } from './app.js';
 import { createApplicationRouter } from './modules/applications/application-routes.js';
 import { createApplicationService } from './modules/applications/application-service.js';
+import { createAssistantRouter } from './modules/assistant/assistant-routes.js';
 import { createCertificateRouter } from './modules/certificates/certificate-routes.js';
 import { createCompanyPublicRouter } from './modules/companies/company-public-routes.js';
 import { createCompanyRouter } from './modules/company/company-routes.js';
@@ -31,6 +32,7 @@ export function mountDomainRoutes(app: Express, deps: AppDeps): void {
   app.use('/api/company', createTalentRouter(deps));
   app.use('/api/company', createCompanyRouter(createCompanyService(db)));
   app.use('/api/notifications', createNotificationRouter(createNotificationService(db)));
+  app.use('/api/assistant', createAssistantRouter(deps));
   app.use('/api/companies', createCompanyPublicRouter(deps));
   app.use('/api/certificates', createCertificateRouter(deps));
 }

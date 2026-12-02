@@ -42,9 +42,19 @@ const EnvSchema = z.object({
   TRUST_PROXY: TrustProxySchema,
   COOKIE_SECURE: BooleanFlag,
   SEED_DEMO_DATA: BooleanFlag,
+  AI_API_KEY: z.string().trim().optional(),
+  AI_BASE_URL: z.url().default('https://openrouter.ai/api/v1'),
+  AI_MODEL: z.string().trim().min(1).default('google/gemma-4-31b-it:free'),
 });
 
 const LOCAL_CLIENT_ORIGIN = 'http://localhost:5173';
+
+/** Any OpenAI-compatible chat API (OpenRouter, Groq, Gemini, DeepSeek...): `${baseUrl}/chat/completions`. */
+export interface AiConfig {
+  readonly apiKey: string;
+  readonly baseUrl: string;
+  readonly model: string;
+}
 
 /** Where uploaded images live: files in UPLOADS_DIR, or rows in the database (hosts with a read-only disk). */
 export type UploadsStorage = 'disk' | 'database';
@@ -106,6 +116,8 @@ export interface AppConfig {
   readonly trustProxy: TrustProxy;
   /** SEED_DEMO_DATA=true: `db:setup` may seed the shared-password demo accounts even in production (a public demo). */
   readonly seedDemoData: boolean;
+  /** The model behind the AI assistant (AI_API_KEY, AI_BASE_URL, AI_MODEL); null without a key, then it answers 503. */
+  readonly ai: AiConfig | null;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -131,5 +143,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     webDistDir: values.WEB_DIST_DIR ? path.resolve(values.WEB_DIST_DIR) : null,
     trustProxy: values.TRUST_PROXY,
     seedDemoData: values.SEED_DEMO_DATA,
+    ai: values.AI_API_KEY
+      ? { apiKey: values.AI_API_KEY, baseUrl: values.AI_BASE_URL.replace(/\/+$/, ''), model: values.AI_MODEL }
+      : null,
   });
 }

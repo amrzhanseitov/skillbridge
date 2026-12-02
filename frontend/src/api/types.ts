@@ -19,3 +19,4 @@ export type * from './contract/talent.js';
 export type * from './contract/invitations.js';
 export type * from './contract/messages.js';
 export type * from './contract/notifications.js';
+export type * from './contract/assistant.js';
