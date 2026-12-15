@@ -1,10 +1,11 @@
-import { Briefcase, Compass, Menu, X } from 'lucide-react';
+import { Briefcase, Compass, Eye, Menu, X } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useUnreadMessagesCount } from '../../api/useUnreadMessagesCount';
 import { useAuth } from '../../auth/useAuth';
 import { cn } from '../../lib/cn';
 import { useDismiss } from '../../lib/useDismiss';
+import { readLowVision, saveLowVision } from '../../lib/vision';
 import { ButtonLink } from '../ui/Button';
 import { navItemsFor, type NavItem } from './navLinks';
 import { NotificationsMenu } from './NotificationsMenu';
@@ -148,6 +149,31 @@ function MobileMenu({ items, pathname, signedIn, hasUnreadMessages }: MobileMenu
   );
 }
 
+/** Low-vision mode switch: larger text and stronger contrast everywhere, remembered per browser. */
+function VisionToggle() {
+  const [on, setOn] = useState(readLowVision);
+  const toggle = () => {
+    saveLowVision(!on);
+    setOn(!on);
+  };
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={on}
+      aria-label="Low vision mode: larger text and stronger contrast"
+      title="Low vision mode"
+      className={cn(
+        'flex h-10 items-center gap-1.5 rounded-full border px-3 text-13 font-semibold',
+        on ? 'border-navy bg-navy text-white' : 'border-line text-body hover:bg-subtle hover:text-navy',
+      )}
+    >
+      <Eye className="size-4" aria-hidden />
+      <span className="hidden xl:inline">Low vision</span>
+    </button>
+  );
+}
+
 function TourButton({ onClick }: { readonly onClick: () => void }) {
   return (
     <button
@@ -188,6 +214,7 @@ export function TopNav({ onStartTour }: { readonly onStartTour: () => void }) {
           ))}
         </div>
         <div className="flex items-center gap-4">
+          <VisionToggle />
           <TourButton onClick={onStartTour} />
           {user ? (
             <>

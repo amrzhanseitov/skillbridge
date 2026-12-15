@@ -164,3 +164,61 @@
     transition-duration: 1ms !important;
   }
 }
+
+/*
+ * Low-vision mode (toggle in the top navigation, lib/vision.ts): about 1.25x larger text, taller lines,
+ * darker text and borders, a thicker focus ring and no motion. Layout and colour meaning stay the same.
+ */
+:root[data-vision='low'] {
+  --text-10: 13px;
+  --text-10--line-height: 18px;
+  --text-11: 14px;
+  --text-11--line-height: 20px;
+  --text-12: 15px;
+  --text-12--line-height: 22px;
+  --text-13: 16px;
+  --text-13--line-height: 23px;
+  --text-14: 18px;
+  --text-14--line-height: 26px;
+  --text-15: 19px;
+  --text-15--line-height: 26px;
+  --text-16: 20px;
+  --text-16--line-height: 28px;
+  --text-18: 22px;
+  --text-18--line-height: 30px;
+  --text-20: 24px;
+  --text-20--line-height: 31px;
+  --text-24: 28px;
+  --text-24--line-height: 35px;
+  --text-28: 32px;
+  --text-28--line-height: 40px;
+  --text-32: 36px;
+  --text-32--line-height: 44px;
+
+  --color-body: #1e293b;
+  --color-muted: #475569;
+  --color-line: #64748b;
+  --color-tag-ink: #0f172a;
+  --color-info: #1d4ed8;
+  --color-success-ink: #166534;
+  --color-warning-ink: #92400e;
+  --color-danger-ink: #991b1b;
+
+  & body,
+  & textarea {
+    line-height: 1.45;
+  }
+
+  & :focus-visible {
+    outline: 3px solid var(--color-info);
+    outline-offset: 3px;
+  }
+
+  & *,
+  & ::before,
+  & ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

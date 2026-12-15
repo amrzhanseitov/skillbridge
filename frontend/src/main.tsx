@@ -5,8 +5,11 @@ import { RouterProvider } from 'react-router/dom';
 import { Toaster } from 'sonner';
 import { ApiError } from './api/client';
 import { AuthProvider } from './auth/AuthProvider';
+import { applyLowVision, readLowVision } from './lib/vision';
 import { router } from './router';
 import './styles/index.css';
+
+applyLowVision(readLowVision());
 
 const queryClient = new QueryClient({
   defaultOptions: {
