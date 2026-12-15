@@ -209,6 +209,11 @@
     line-height: 1.45;
   }
 
+  /* The darker muted colour above is for light backgrounds; on the navy bands muted text stays light. */
+  & .bg-navy .text-muted {
+    color: #cbd5e1;
+  }
+
   & :focus-visible {
     outline: 3px solid var(--color-info);
     outline-offset: 3px;
