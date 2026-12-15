@@ -2,6 +2,7 @@ import type { IncomingMessage, RequestListener, ServerResponse } from 'node:http
 import { createApp } from './app.js';
 import { loadConfig } from './config.js';
 import { runMigrations } from './db/migrations-runner.js';
+import { refreshDemoDates } from './db/demo-refresh.js';
 import { createPool } from './db/pool.js';
 import { seedDemoIfEmpty } from './db/seed.js';
 import { logger } from './lib/logger.js';
@@ -20,7 +21,7 @@ const STARTING_UP = JSON.stringify({
  * What index.ts does before `listen`, for one function instance: config, pool, pending migrations. There is no
  * long-lived process for the hourly session cleanup, so expired sessions are swept once per cold start instead.
  * A public demo (SEED_DEMO_DATA=true) also seeds the demo data into a still empty database, so nobody has to run
- * `db:setup` against the hosted database by hand.
+ * `db:setup` against the hosted database by hand, and moves the demo dates forward once they are two weeks stale.
  */
 export async function bootstrapApi(env: NodeJS.ProcessEnv = process.env): Promise<RequestListener> {
   const config = loadConfig(env);
@@ -29,6 +30,14 @@ export async function bootstrapApi(env: NodeJS.ProcessEnv = process.env): Promis
     await runMigrations(db, (msg) => logger.info(msg));
     const seeded = config.seedDemoData ? await seedDemoIfEmpty(db) : null;
     if (seeded) logger.info(seeded, '[db] demo data seeded (SEED_DEMO_DATA=true)');
+    // A stale demo must not take the API down: on failure the demo just keeps its old dates.
+    const refreshed = config.seedDemoData
+      ? await refreshDemoDates(db).catch((err: unknown) => {
+          logger.error({ err }, '[db] demo date refresh failed');
+          return null;
+        })
+      : null;
+    if (refreshed) logger.info(refreshed, '[db] demo dates refreshed (SEED_DEMO_DATA=true)');
     const app = createApp({ config, db });
     createSessionRepository(db)
       .deleteExpired()
